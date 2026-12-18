@@ -1,0 +1,13 @@
+body {
+    width: 100%;
+    min-height: 100vh;
+    color: white;
+    background: var(--bg-primary);
+
+}
+.grecaptcha-badge {
+  visibility: hidden;
+}
+.--bg-primary {
+    background: var(--bg-primary);
+}

@@ -1,0 +1,297 @@
+
+.Register {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #0d1117;
+    overflow: visible;
+    font-family: 'Inter', sans-serif;
+}
+
+.Register .background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.Register form {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 390px;
+    padding: 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    background: #11161e;
+    border: 1px solid #252d38;
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+    animation: registerEnter 0.4s ease both;
+    overflow: visible;
+}
+
+.Register .form-header {
+    margin-bottom: 12px;
+}
+
+.Register .form-header h1 {
+    color: #e6edf3;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.Register .form-header p {
+    color: #8993a1;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.Register form input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    background: #0d1117;
+    border: 1px solid #303946;
+    border-radius: 6px;
+    outline: none;
+    color: #e6edf3;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    transition: border-color 0.18s ease;
+}
+
+.Register form input::placeholder {
+    color: #737e8d;
+}
+
+.Register form input:hover {
+    border-color: #465161;
+}
+
+.Register form input:focus {
+    border-color: #929fce;
+}
+
+.recaptcha-wrapper {
+  width: 100%;
+  max-width: 304px;
+  margin: 2px auto;
+}
+
+.recaptcha-check {
+  width: 100%;
+  height: 54px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #151a23;
+  border: 1px solid #303846;
+  border-radius: 7px;
+  color: #e5e7eb;
+  font: inherit;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.recaptcha-check:hover:not(:disabled) {
+  border-color: #64748b;
+  background: #1b2230;
+}
+
+.recaptcha-checkbox {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #788397;
+  border-radius: 4px;
+  color: #4ade80;
+  font-size: 15px;
+}
+
+.recaptcha-checkbox.verified {
+  border-color: #4ade80;
+  background: #263f35;
+}
+
+.recaptcha-label {
+  font-size: 13px;
+}
+
+.recaptcha-brand {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #929baa;
+}
+
+.recaptcha-brand img {
+  width: 25px;
+  height: 25px;
+}
+
+.recaptcha-brand small {
+  font-size: 8px;
+}
+
+.recaptcha-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #64748b;
+  border-top-color: #4ade80;
+  border-radius: 50%;
+  animation: recaptcha-spin .7s linear infinite;
+}
+
+.recaptcha-legal {
+  margin: 5px 0 0;
+  color: #737f90;
+  font-size: 9px;
+  text-align: center;
+}
+
+.recaptcha-legal a {
+  color: #a5b4fc;
+  text-decoration: none;
+}
+
+@keyframes recaptcha-spin {
+  to { transform: rotate(360deg); }
+}
+
+.Register form > button {
+    width: 100%;
+    height: 45px;
+    margin-top: 3px;
+    background: #a5b4fc;
+    color: #171b2a;
+    border: 1px solid #a5b4fc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.Register form > button:hover {
+    background: #bac5ff;
+    border-color: #bac5ff;
+}
+
+.Register form > button:active {
+    opacity: 0.9;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    color: #737e8d;
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin: 2px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #29313d;
+}
+
+.google-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 0;
+}
+
+.google-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.Register .form-footer {
+    color: #8993a1;
+    font-size: 12px;
+    font-weight: 400;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.Register .form-footer a {
+    color: #a5b4fc;
+    text-decoration: none;
+    margin-left: 3px;
+}
+
+.Register .form-footer a:hover {
+    text-decoration: underline;
+}
+
+.Register form input:focus-visible,
+.Register form button:focus-visible,
+.Register .form-footer a:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+@keyframes registerEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 420px) {
+    .Register {
+        padding: 18px;
+    }
+
+    .Register form {
+        padding: 28px 12px;
+        gap: 14px;
+    }
+
+    .Register .form-header h1 {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Register form {
+        animation: none;
+    }
+
+    .Register form * {
+        transition: none;
+    }
+}
