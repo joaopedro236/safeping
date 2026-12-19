@@ -4,23 +4,44 @@ import './StylesGlobals/assets.css'
 import Register from './Pages/Register/Register'
 import Alert from './components/Alert'
 import checkUserRequisition from './Requisitions/checkUser'
+import SearchProfile from './Pages/SearchProfile/SearchProfile'
+import Chat from './Pages/Chat/Chat'
 import { useState, useEffect } from 'react'
+import getUserRequisition from './Requisitions/getUser'
 function App() {
   const [errorMessage, setErrorMessage] = useState('')
   const [checkUser, setCheckUser] = useState(false)
-
-
+  const [section, setSection] = useState('searchProfile')
+  const [userInfo, setUserInfo] = useState({})
+  const [selectedUser, setSelectedUser] = useState<{
+    id: string
+    name: string
+    image_url: string | null
+  } | null>(null)
   useEffect(() => {
     checkUserRequisition({ setCheckUser, setErrorMessage })
-
   }, [])
+  useEffect(() => {
+    if (!checkUser) return
+    getUserRequisition({ setUserInfo, setErrorMessage })
+  }, [checkUser])
   return (
     <>
       <Alert message={errorMessage} setMessage={setErrorMessage} />
       <section className={`${checkUser ? 'hidden' : 'flex'}`}>
         <Register setCheckUser={setCheckUser} setErrorMessage={setErrorMessage} />
       </section>
-      <main className={`${checkUser ? 'flex' : 'hidden'}`}></main>
+      <main className={`${checkUser ? 'flex' : 'hidden'}`}>
+        <SearchProfile setErrorMessage={setErrorMessage} setSelectedUser={setSelectedUser}
+          section={section} setSection={setSection} />
+        {userInfo.id && selectedUser && (
+          <Chat
+            section={section}
+            userInfo={userInfo}
+            selectedUser={selectedUser}
+          />
+        )}
+      </main>
     </>
   )
 }

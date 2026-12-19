@@ -207,9 +207,9 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
                         dotSize={5}
                         gap={24}
                         baseColor="#343B4A"
-                        activeColor="#A5B4FC"
+                        activeColor="#818CF8"
                         glow={2}
-                        strength={1}
+                        strength={2}
                         opacity={0.65}
                     />
                 </div>

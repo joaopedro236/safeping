@@ -2,8 +2,12 @@ body {
     width: 100%;
     min-height: 100vh;
     color: white;
+    padding-top:15px;
     background: var(--bg-primary);
 
+}
+section {
+    padding:15px;
 }
 .grecaptcha-badge {
   visibility: hidden;

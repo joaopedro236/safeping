@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Request
 from Database.Conn.user import connect_database, poolUser
 from Database.Conn.release_database import release_database
-from Services.session_cookie import delete_session_cookie
 router = APIRouter()
 
 
@@ -18,7 +17,6 @@ def checkUser(request: Request):
         cursor.execute('select id from users where session_token = %s', (session_token,))
         response = cursor.fetchall()
         if not response:
-            delete_session_cookie()
             return {'Status': False}
         return {'Status': True}
     except Exception as e:

@@ -1,10 +1,11 @@
 {
   "name": "safeping",
+ 
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host localhost",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"

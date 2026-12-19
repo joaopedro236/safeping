@@ -21,7 +21,6 @@ async def googleLogin(data: createAccountGoogleSchema, request: Request, respons
     cursor = None
 
     try:
-        print("GOOGLE CLIENT ID:", GOOGLE_CLIENT_ID)
         credential = data.credential
 
         if not credential:

@@ -11,7 +11,11 @@ from collections import defaultdict
 import os
 from dotenv import load_dotenv
 from Routers.User.createAccoutGoogle import router as createAccountGoogle  
+from Routers.User.searchProfile import router as searchProfile
+from Routers.User.getUser import router as getUser
+from Routers.Chat.Chat import router as Chat
 load_dotenv()
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db_user()
@@ -55,8 +59,10 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["Set-Cookie"],
 )
 app.include_router(createAccount)
 app.include_router(createAccountGoogle)
 app.include_router(checkUser)
+app.include_router(searchProfile)
+app.include_router(getUser)
+app.include_router(Chat)
