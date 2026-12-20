@@ -6,9 +6,6 @@ body {
     background: var(--bg-primary);
 
 }
-section {
-    padding:15px;
-}
 .grecaptcha-badge {
   visibility: hidden;
 }

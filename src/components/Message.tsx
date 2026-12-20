@@ -46,6 +46,7 @@ interface ChatMessage {
     id: number
     user_id: string
     text: string
+    created_at: string
 }
 
 export default function Message({ userInfo, selectedUser }: Props) {
@@ -59,33 +60,44 @@ export default function Message({ userInfo, selectedUser }: Props) {
 
     useEffect(() => {
         const socket = new WebSocket(
-            `ws://localhost:8000/ws/${roomId}/${userInfo.id}`
+            `ws://localhost:8000/ws/${roomId}/${userInfo.id}/${selectedUser.id}`
         )
 
         ws.current = socket
 
         socket.onmessage = (event) => {
-            const separator = event.data.indexOf(":")
-            if (separator === -1) return
+            const data = JSON.parse(event.data)
 
-            const user_id = event.data.slice(0, separator)
-            const text = event.data.slice(separator + 1).trim()
+            if (data.type === "history") {
+                setMessages(
+                    data.messages.map((item: any) => ({
+                        id: item.id,
+                        user_id: String(item.sender_id),
+                        text: item.content,
+                        created_at: item.created_at
+                    }))
+                )
+            }
 
-            setMessages(prev => [
-                ...prev,
-                {
-                    id: Date.now() + Math.random(),
-                    user_id,
-                    text
-                }
-            ])
+            if (data.type === "message") {
+                setMessages(prev => [
+                    ...prev,
+                    {
+                        id: Date.now() + Math.random(),
+                        user_id: String(data.sender_id),
+                        text: data.message,
+
+                        created_at: data.created_at
+                    }
+                ])
+            }
         }
 
         return () => {
             socket.close()
             ws.current = null
         }
-    }, [roomId, userInfo.id])
+    }, [roomId, userInfo.id, selectedUser.id])
 
     useEffect(() => {
         bottomRef.current?.scrollIntoView({
@@ -108,7 +120,12 @@ export default function Message({ userInfo, selectedUser }: Props) {
             {
                 id: Date.now() + Math.random(),
                 user_id: userInfo.id,
-                text
+                text,
+                created_at: new Date().toLocaleTimeString("pt-BR", {
+                    timeZone: "America/Sao_Paulo",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
             }
         ])
 
@@ -116,8 +133,7 @@ export default function Message({ userInfo, selectedUser }: Props) {
     }
 
     return (
-        <div className="dark flex h-dvh w-full justify-center overflow-hidden bg-[#0b0b0b] text-white">
-            <div className="flex h-full w-full max-w-[1100px] min-h-0 flex-col">
+        <div className="dark flex h-full min-h-0 w-full justify-center overflow-hidden bg-[#0b0b0b] text-white"> <div className="flex h-full w-full max-w-[1100px] min-h-0 flex-col">
 
                 <header className="flex h-[72px] shrink-0 items-center border-b border-[#222] px-8">
                     <div className="flex items-center gap-3">
@@ -158,8 +174,7 @@ export default function Message({ userInfo, selectedUser }: Props) {
                     <MessageGroup className="gap-5">
 
                         {messages.map(item => {
-                            const isMine = item.user_id === userInfo.id
-
+                            const isMine = String(item.user_id) === String(userInfo.id)
                             const sender = isMine ? userInfo : selectedUser
 
                             return (
@@ -195,17 +210,17 @@ export default function Message({ userInfo, selectedUser }: Props) {
                                                 className="max-w-full"
                                             >
                                                 <BubbleContent
-                                                    className={`rounded-[20px] px-5 py-3 text-[15px] leading-7 ${
-                                                        isMine
-                                                            ? "!bg-[#292929] !text-[#f5f5f5]"
-                                                            : "!bg-[#1c1c1c] !text-[#e8e8e8]"
-                                                    }`}
+                                                    className={`rounded-[20px] px-5 py-3 text-[15px] leading-7 ${isMine
+                                                        ? "!bg-[#292929] !text-[#f5f5f5]"
+                                                        : "!bg-[#1c1c1c] !text-[#e8e8e8]"
+                                                        }`}
                                                 >
                                                     <p className="whitespace-pre-wrap break-words">
                                                         {item.text}
                                                     </p>
                                                 </BubbleContent>
                                             </Bubble>
+                                            <p className="text-xs text-gray-500">{item.created_at}</p>
                                         </BubbleGroup>
 
                                     </MessageContent>

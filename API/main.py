@@ -2,7 +2,7 @@
 from Routers.User.createAccount import router as createAccount
 from Database.Database.user import database as db_user
 from contextlib import asynccontextmanager
-from Middleware.AuthMiddleware import AuthMiddleware
+from Security.Middleware.AuthMiddleware import AuthMiddleware
 from fastapi.responses import JSONResponse
 from Routers.User.checkUser import router as checkUser
 import time

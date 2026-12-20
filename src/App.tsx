@@ -37,7 +37,7 @@ function App() {
         {userInfo.id && selectedUser && (
           <Chat
             section={section}
-            userInfo={userInfo}
+            userInfo={userInfo} 
             selectedUser={selectedUser}
           />
         )}

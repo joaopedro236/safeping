@@ -46,7 +46,7 @@ export default function SearchProfile({
     }, [searchTerm])
     return (
         <>
-            <section className={`${section == 'searchProfile' ? 'flex' : 'hidden'}  flex-col items-center justify-center w-full searchProfile p-3`}>
+            <section className={`${section == 'searchProfile' ? 'flex' : 'hidden'}  flex-col items-center justify-center w-full searchProfile p-3!  `}>
                 <header className='flex flex-col items-center justify-center w-full'>
                     <input type="search" value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)} name="search" id="search" placeholder='Procure um perfil' />
