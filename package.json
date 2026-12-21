@@ -1,6 +1,6 @@
 {
   "name": "safeping",
- 
+
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -13,9 +13,12 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@fontsource-variable/geist": "^5.3.1",
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/react": "^1.1.11",
     "@tailwindcss/vite": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "emoji-picker-react": "^5.3.0",
     "lucide-react": "^1.92.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

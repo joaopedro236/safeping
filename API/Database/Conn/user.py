@@ -1,5 +1,4 @@
-﻿
-import os
+﻿import os
 import time
 import logging
 
@@ -9,9 +8,7 @@ from psycopg2 import OperationalError, InterfaceError
 
 load_dotenv(encoding="utf-8")
 
-
 logger = logging.getLogger(__name__)
-
 
 def create_pool():
     return ThreadedConnectionPool(
@@ -24,7 +21,7 @@ def create_pool():
         keepalives_interval=10,
         keepalives_count=5
     )
-    
+
 
 poolUser = create_pool()
 
@@ -32,7 +29,7 @@ poolUser = create_pool()
 def connect_database():
     global poolUser
 
-    for attempt in range(3):
+    while True:
         conn = None
 
         try:
@@ -51,11 +48,7 @@ def connect_database():
             return conn, cursor
 
         except (OperationalError, InterfaceError) as e:
-            logger.warning(
-                "Database connection lost (%s/3): %s",
-                attempt + 1,
-                e
-            )
+            logger.warning("Conexão perdida: %s", e)
 
             if conn is not None:
                 try:
@@ -63,22 +56,13 @@ def connect_database():
                 except Exception:
                     pass
 
-            conn = None
+            time.sleep(1)
 
-            if attempt == 2:
-                raise Exception(
-                    f"Database Error: {e}"
-                ) from e
-
-            time.sleep(0.5)
-
-        except Exception as e:
+        except Exception:
             if conn is not None:
                 try:
                     poolUser.putconn(conn, close=True)
                 except Exception:
                     pass
 
-            raise Exception(f"Database Error: {e}") from e
-
-    raise Exception("Unable to connect to database")
+            raise

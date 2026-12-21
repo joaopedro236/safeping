@@ -1,0 +1,54 @@
+.Navbar,
+.Menu    {
+    background: var(--navbar);
+}
+.Menu {
+    width: 100%;
+    max-width: 400px;
+    border-left: 1px solid rgba(255, 255, 255, 0.144);
+}
+.Navbar {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.144);
+
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px;
+  color: #a1a1aa;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+}
+
+.menu-item svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.menu-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(4px);
+}
+
+.menu-item:hover svg {
+  color: #8b5cf6;
+  transform: scale(1.1);
+}
+
+.menu-item:active {
+  transform: scale(0.98);
+}
+.openMenu{
+    transition:transform 0.2s ease;
+}
+.openMenu.animation {
+    transform: rotateY(180deg);
+}

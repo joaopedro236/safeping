@@ -1,29 +1,31 @@
-﻿from fastapi import FastAPI, Request
+﻿from fastapi import FastAPI, Request, WebSocket
 from Routers.User.createAccount import router as createAccount
 from Database.Database.user import database as db_user
 from contextlib import asynccontextmanager
 from Security.Middleware.AuthMiddleware import AuthMiddleware
+from Security.Middleware.AuthMiddlewareWS import auth_middlewareWS
 from fastapi.responses import JSONResponse
 from Routers.User.checkUser import router as checkUser
 import time
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.cors import CORSMiddleware  
 from collections import defaultdict
 import os
 from dotenv import load_dotenv
-from Routers.User.createAccoutGoogle import router as createAccountGoogle  
+from Routers.User.createAccoutGoogle import router as createAccountGoogle
 from Routers.User.searchProfile import router as searchProfile
 from Routers.User.getUser import router as getUser
 from Routers.Chat.Chat import router as Chat
+
 load_dotenv()
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db_user()
     yield
 
+
 app = FastAPI(lifespan=lifespan)
-
-
 
 
 requests_by_ip = defaultdict(list)
@@ -40,7 +42,7 @@ async def rate_limit_middleware(request: Request, call_next):
     if len(requests_by_ip[ip]) >= 30:
         return JSONResponse(
             status_code=429,
-            content={"message": "Limit of 30 requests/second exceeded"},
+            content={"message": "Limit of  30 requests/second exceeded"},
         )
 
     requests_by_ip[ip].append(now)
@@ -53,6 +55,21 @@ origins = [u.strip() for u in raw_urls.split(",")] if raw_urls else []
 
 
 app.middleware("http")(AuthMiddleware)
+app.add_middleware(
+    type(
+        "WSAuthMiddleware",
+        (),
+        {
+            "__init__": lambda self, app: setattr(self, "app", app),
+            "__call__": lambda self, scope, receive, send: (
+    auth_middlewareWS(WebSocket(scope, receive, send))
+    if scope["type"] == "websocket"
+    else self.app(scope, receive, send)
+),
+
+        },
+    )
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,

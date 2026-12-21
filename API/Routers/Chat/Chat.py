@@ -1,4 +1,5 @@
 import asyncio
+import json
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from Security.Crypt.crypt import aes_encrypt
 from Routers.Chat.saveMessage import save_database
@@ -24,7 +25,16 @@ async def chat(websocket: WebSocket, room_id: str, user_id: str, receiver_id: st
     try:
         while True:
             message = await websocket.receive_text()
-            crypt_message = aes_encrypt(message)
+            data = json.loads(message)
+            if data.get("type") == "typing":
+                for uid, conn in active_rooms[room_id].items():
+                    if uid != user_id:
+                        await conn.send_json({
+                            "type": "typing",
+                            "typing": data["typing"]
+                        })
+                continue
+            crypt_message = aes_encrypt(data["message"])
             save = await asyncio.to_thread(
                 save_database, crypt_message, user_id, receiver_id
             )
@@ -38,7 +48,7 @@ async def chat(websocket: WebSocket, room_id: str, user_id: str, receiver_id: st
                 if uid != user_id:
                     now = datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat()       
                     await conn.send_json(
-                        {"type": "message", "sender_id": user_id, "message": message, 'created_at': now}
+                        {"type": "message", "sender_id": user_id, "message": data["message"], 'created_at': now}
                     )
     except WebSocketDisconnect:
         print(f"{user_id} desconectou")

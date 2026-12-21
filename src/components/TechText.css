@@ -1,0 +1,13 @@
+.tech-text {
+  position: relative;
+  width: fit-content;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tech-text-canvas {
+  display: block;
+  width: fit-content;
+  height: 100%;
+}

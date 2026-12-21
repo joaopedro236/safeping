@@ -8,6 +8,7 @@ import SearchProfile from './Pages/SearchProfile/SearchProfile'
 import Chat from './Pages/Chat/Chat'
 import { useState, useEffect } from 'react'
 import getUserRequisition from './Requisitions/getUser'
+import Navbar from './Pages/Navbar/Navbar'
 function App() {
   const [errorMessage, setErrorMessage] = useState('')
   const [checkUser, setCheckUser] = useState(false)
@@ -34,13 +35,14 @@ function App() {
       <main className={`${checkUser ? 'flex' : 'hidden'}`}>
         <SearchProfile setErrorMessage={setErrorMessage} setSelectedUser={setSelectedUser}
           section={section} setSection={setSection} />
-        {userInfo.id && selectedUser && (
+        {userInfo.id && selectedUser && 
           <Chat
             section={section}
             userInfo={userInfo} 
             selectedUser={selectedUser}
           />
-        )}
+        }
+        <Navbar/>
       </main>
     </>
   )

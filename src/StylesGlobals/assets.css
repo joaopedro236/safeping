@@ -9,6 +9,9 @@ body {
 .grecaptcha-badge {
   visibility: hidden;
 }
+main {
+    padding-top:calc(75px - 15px);
+}
 .--bg-primary {
     background: var(--bg-primary);
 }
