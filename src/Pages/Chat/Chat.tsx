@@ -1,5 +1,4 @@
 import './chat.css'
-import { cn } from "@/lib/utils"
 import Message from '@/components/Message'
 import type { Dispatch, SetStateAction } from 'react'
 interface interfaceChat {

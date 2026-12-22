@@ -7,7 +7,7 @@ from Security.Middleware.AuthMiddlewareWS import auth_middlewareWS
 from fastapi.responses import JSONResponse
 from Routers.User.checkUser import router as checkUser
 import time
-from fastapi.middleware.cors import CORSMiddleware  
+from fastapi.middleware.cors import CORSMiddleware
 from collections import defaultdict
 import os
 from dotenv import load_dotenv
@@ -15,6 +15,7 @@ from Routers.User.createAccoutGoogle import router as createAccountGoogle
 from Routers.User.searchProfile import router as searchProfile
 from Routers.User.getUser import router as getUser
 from Routers.Chat.Chat import router as Chat
+from Routers.Chat.conversations import router as conversations
 
 load_dotenv()
 
@@ -54,22 +55,26 @@ raw_urls = os.getenv("FRONTEND_URLS")
 origins = [u.strip() for u in raw_urls.split(",")] if raw_urls else []
 
 
-app.middleware("http")(AuthMiddleware)
-app.add_middleware(
-    type(
-        "WSAuthMiddleware",
-        (),
-        {
-            "__init__": lambda self, app: setattr(self, "app", app),
-            "__call__": lambda self, scope, receive, send: (
-    auth_middlewareWS(WebSocket(scope, receive, send))
-    if scope["type"] == "websocket"
-    else self.app(scope, receive, send)
-),
+class WSAuthMiddleware:
+    def __init__(self, app):
+        self.app = app
 
-        },
-    )
-)
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "websocket":
+            return await self.app(scope, receive, send)
+
+        websocket = WebSocket(scope, receive, send)
+        user = await auth_middlewareWS(websocket)
+
+        if user is None:
+            return
+
+        scope["user_id"] = user
+        await self.app(scope, receive, send)
+
+
+app.middleware("http")(AuthMiddleware)
+app.add_middleware(WSAuthMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -83,3 +88,4 @@ app.include_router(checkUser)
 app.include_router(searchProfile)
 app.include_router(getUser)
 app.include_router(Chat)
+app.include_router(conversations)

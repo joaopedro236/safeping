@@ -147,8 +147,20 @@ export default function Message({ userInfo, selectedUser }: Props) {
     const handleEmojiClick = (emojiData: EmojiClickData) => {
         setMessage((prev) => prev + emojiData.emoji)
     }
+    const [showButton, setShowButton] = useState(false)
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setShowButton(
+                window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 200
+            )
+        }
+
+        window.addEventListener("scroll", handleScroll)
+        return () => window.removeEventListener("scroll", handleScroll)
+    }, [])
     return (
-        <div className="dark flex h-full min-h-screen w-full justify-center overflow-hidden bg-[#0b0b0b] text-white"> <div className="flex h-full w-full max-w-[1100px] min-h-0 flex-col">
+        <div className="dark  flex h-full min-h-screen w-full justify-center overflow-hidden bg-[#0b0b0b] text-white "> <div className="flex h-full w-full max-w-[1100px] min-h-0 flex-col ">
 
             <header className="flex h-[72px] shrink-0 items-center border-b border-[#222] px-8">
                 <div className="flex items-center gap-3">
@@ -180,7 +192,7 @@ export default function Message({ userInfo, selectedUser }: Props) {
                 </div>
             </header>
 
-            <main className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 py-8 sm:px-10">
+            <main className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-32!     px-6 py-8 sm:px-10">
 
                 <Marker variant="separator" className="mb-6">
                     <MarkerContent>
@@ -253,10 +265,19 @@ export default function Message({ userInfo, selectedUser }: Props) {
                 <div ref={bottomRef} />
 
             </main>
-
-            <form
+            {showButton && (
+                <button
+                    onClick={() => window.scrollTo({
+                        top: document.documentElement.scrollHeight,
+                        behavior: "smooth"
+                    })}
+                    className="fixed bottom-20 left-1/2 z-50 flex size-10 -translate-x-1/2 items-center justify-center rounded-full bg-blue-500 text-white shadow-lg animate-in fade-in duration-300"
+                >
+                    ↓
+                </button>
+            )}<form
                 onSubmit={handleSend}
-                className="shrink-0 px-6 pb-7 pt-4 sm:px-10"
+                className="fixed bottom-0 left-0 z-40 w-full bg-[#0b0b0b] px-6 pb-7 pt-4 sm:px-10"
             >
                 <div className="mx-auto flex min-h-[60px] w-full items-center gap-4 lg:rounded-[10px]!  bg-[#202020] px-6 py-3">
                     <button

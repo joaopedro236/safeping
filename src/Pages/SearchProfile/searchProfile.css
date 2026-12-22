@@ -1,50 +1,4 @@
 
-
-.searchProfile header input[type="search"],
-.searchProfile header input {
-    
-    width: 100%;
-    max-width: 960px;
-    height: 44px;
-    padding: 0 16px;
-    background: #15171c;
-    color: #f1f3f5;
-    border: 1px solid #292d35;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 400;
-    font-family: inherit;
-    outline: none;
-    box-sizing: border-box;
-    transition: all 0.25s ease;
-}
-
-.searchProfile header input::placeholder {
-    color: #777e8b;
-    opacity: 1;
-}
-
-.searchProfile header input:hover {
-    background: #191c22;
-    border-color: #3a404b;
-}
-
-.searchProfile header input:focus {
-    background: #1a1d24;
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-}
-
-.searchProfile header input::selection {
-    background: #6366f1;
-    color: #fff;
-}
-
-.searchProfile header input::-webkit-search-cancel-button {
-    cursor: pointer;
-    filter: invert(1);
-}
-
 .searchProfile {
     width: 100%;
     max-width: 1000px;
@@ -112,13 +66,15 @@
     padding: 12px;
     border: 1px solid transparent;
     border-radius: 10px;
+    background: transparent;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .searchProfile .mt-4 > div:hover {
-    background: #191c22;
-    border-color: #292d35;
+    background: rgba(99, 102, 241, 0.07);
+    border-color: rgba(99, 102, 241, 0.2);
+    transform: translateX(4px);
 }
 
 .searchProfile img {
@@ -128,12 +84,24 @@
     border-radius: 50%;
     object-fit: cover;
     border: 1px solid #292d35;
+    transition: all 0.25s ease;
+}
+
+.searchProfile .mt-4 > div:hover img {
+    border-color: #6366f1;
+    transform: scale(1.05);
 }
 
 .searchProfile h1 {
+    margin: 0;
     color: #f1f3f5;
     font-size: 14px;
     font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.searchProfile .mt-4 > div:hover h1 {
+    color: #a5b4fc;
 }
 
 .searchProfile p {

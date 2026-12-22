@@ -22,9 +22,18 @@
   font-size: 15px;
   font-weight: 500;
   border-radius: 12px;
+   background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
   transition: all 0.25s ease;
 }
 
+.menu-item {
+    position: relative;
+    z-index: 100;
+    pointer-events: auto;
+}
 .menu-item svg {
   width: 21px;
   height: 21px;
@@ -50,5 +59,19 @@
     transition:transform 0.2s ease;
 }
 .openMenu.animation {
-    transform: rotateY(180deg);
+    transform : rotateY(180deg);
+}
+.Menu button {
+  cursor: pointer;
+}
+.Menu {
+    pointer-events: auto;
+}
+
+.menu-item {
+    pointer-events: auto;
+    position: relative;
+    background: transparent;
+    border: none;
+    cursor: pointer;
 }

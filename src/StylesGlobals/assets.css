@@ -10,8 +10,14 @@ body {
   visibility: hidden;
 }
 main {
-    padding-top:calc(75px - 15px);
+    padding-top:calc(50px);
 }
 .--bg-primary {
     background: var(--bg-primary);
+}
+section {
+    padding-top: 10px;
+}
+button, a {
+    cursor: pointer;
 }

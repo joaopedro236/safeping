@@ -5,7 +5,7 @@ from Database.Conn.release_database import release_database
 
 
 async def auth_middlewareWS(websocket: WebSocket):
-    token = websocket.headers.get("session_token")
+    token = websocket.cookies.get("user_session_token")
 
     if not token:
         await websocket.close(code=1008)

@@ -9,10 +9,12 @@ import Chat from './Pages/Chat/Chat'
 import { useState, useEffect } from 'react'
 import getUserRequisition from './Requisitions/getUser'
 import Navbar from './Pages/Navbar/Navbar'
+import Home from './Pages/Home/Home'
 function App() {
+  
   const [errorMessage, setErrorMessage] = useState('')
   const [checkUser, setCheckUser] = useState(false)
-  const [section, setSection] = useState('searchProfile')
+  const [section, setSection] = useState('home')
   const [userInfo, setUserInfo] = useState({})
   const [selectedUser, setSelectedUser] = useState<{
     id: string
@@ -42,7 +44,8 @@ function App() {
             selectedUser={selectedUser}
           />
         }
-        <Navbar/>
+        <Navbar setSection={setSection}/>
+        <Home section={section} userInfo={userInfo} setSection={setSection}setErrorMessage={setErrorMessage} />
       </main>
     </>
   )
