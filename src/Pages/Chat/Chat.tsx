@@ -1,8 +1,6 @@
-
+setErrorMessage: Dispatch<SetStateAction<string>>
 import './chat.css'
 import Message from '@/components/Message'
-import type { Dispatch, SetStateAction } from 'react'
-
 interface interfaceChat {
     section: string
     userInfo: {

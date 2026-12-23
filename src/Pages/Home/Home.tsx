@@ -80,7 +80,7 @@ export default function Home({ section, userInfo, setSection, setErrorMessage }:
                     )}
                 </div>
             </section>
-            {section === 'none' && selectedUser && (
+            {section === 'none' && selectedUser &&userInfo && (
                 <div className="min-h-screen w-full flex flex-col">
                     <Message
                         userInfo={userInfo}

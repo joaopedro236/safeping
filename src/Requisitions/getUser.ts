@@ -2,7 +2,7 @@ import type { Dispatch, SetStateAction } from "react";
 interface interfaceGetUser {
     setUserInfo: React.Dispatch<React.SetStateAction<{
         id: string
-        name: string
+        name:  string
         image_url: string | null
     } | null>>
     setErrorMessage: Dispatch<SetStateAction<string>>

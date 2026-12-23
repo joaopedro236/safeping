@@ -3,10 +3,11 @@ import zxcvbn from "zxcvbn";
 import GoogleButton from '../../Services/GoogleButton'
 import './Register.css'
 import createAccountRequisition from "../../Requisitions/createAccount";
-import { useState, useEffect, useRef, type Dispatch, type SetStateAction } from 'react';
+import { useState, useEffect, useRef, type Dispatch, type SetStateAction, type FormEvent } from 'react';
 import createAccountGoogleRequisition from "../../Requisitions/createAccountGoogle";
 declare global {
     interface Window {
+        onRecaptchaScriptLoad?: () => void;
         grecaptcha?: {
             ready: (callback: () => void) => void;
             render: (
@@ -170,7 +171,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
             window.grecaptcha.render(el, {
                 sitekey: import.meta.env.VITE_RECAPTCHA_SITE_KEY,
                 theme: "dark",
-                size: "normal",
+                size: "invisible" | "normal",
                 callback: (token: string) => {
                     setRecaptchaToken(token);
                     setErrorMessage("");
