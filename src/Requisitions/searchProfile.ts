@@ -1,5 +1,6 @@
     import { type Dispatch, type SetStateAction } from "react";
     interface Profile {
+        id:string;
         name: string;
         image_url: string;
     }

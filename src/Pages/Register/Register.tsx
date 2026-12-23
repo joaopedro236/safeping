@@ -14,7 +14,7 @@ declare global {
                 container: HTMLElement,
                 parameters: {
                     sitekey: string;
-                    size: "invisible";
+                    size: "invisible" | "normal";
                     callback: (token: string) => void;
                     "expired-callback"?: () => void;
                     "error-callback"?: () => void;
@@ -171,7 +171,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
             window.grecaptcha.render(el, {
                 sitekey: import.meta.env.VITE_RECAPTCHA_SITE_KEY,
                 theme: "dark",
-                size: "invisible" | "normal",
+                size:  "normal",
                 callback: (token: string) => {
                     setRecaptchaToken(token);
                     setErrorMessage("");

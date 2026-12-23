@@ -1,4 +1,4 @@
-setErrorMessage: Dispatch<SetStateAction<string>>
+
 import './chat.css'
 import Message from '@/components/Message'
 interface interfaceChat {
@@ -13,7 +13,7 @@ interface interfaceChat {
         name: string
         image_url: string | null
     }
-    setErrorMessage: Dispatch<SetStateAction<string>>
+    setErrorMessage: React.Dispatch<React.SetStateAction<string>>
 }
 
 export default function Chat({
