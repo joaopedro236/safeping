@@ -3,18 +3,24 @@ import Message from '@/components/Message'
 
 import { useState, useEffect, type Dispatch, type SetStateAction } from 'react'
 import conversationsRequisition from '@/Requisitions/conversations';
+interface Profile {
+    id: string
+    name: string
+    image_url: string | null
+    last_message: string | null
+}
 interface interfaceHome {
     section: string;
     userInfo: {
         id: string
         name: string
-        image_url: string
+        image_url: string | null
     }
     setSection: Dispatch<SetStateAction<string>>
     setErrorMessage: Dispatch<SetStateAction<string>>
 }
 export default function Home({ section, userInfo, setSection, setErrorMessage }: interfaceHome) {
-    const [userFriendInfo, setUserFriendInfo] = useState([])
+    const [userFriendInfo, setUserFriendInfo] = useState<Profile[]>([])
     useEffect(() => {
         if (section !== 'home') return
         conversationsRequisition({ setErrorMessage: setErrorMessage, setUserFriendInfo: setUserFriendInfo })
@@ -26,7 +32,7 @@ export default function Home({ section, userInfo, setSection, setErrorMessage }:
         )
         : []
 
-    const [selectedUser, setSelectedUser] = useState([])
+    const [selectedUser, setSelectedUser] = useState<Profile | null>(null)
     return (
         <>
             <section className={`Home p-3!  ${section == 'home' ? 'flex' : 'hidden'} w-full flex-col`}>
