@@ -1,12 +1,16 @@
 import type { Dispatch, SetStateAction } from "react";
 interface interfaceGetUser {
-    setUserInfo: Dispatch<SetStateAction<string>>
+    setUserInfo: React.Dispatch<React.SetStateAction<{
+        id: string
+        name: string
+        image_url: string | null
+    } | null>>
     setErrorMessage: Dispatch<SetStateAction<string>>
 }
-export default async function getUserRequisition({setUserInfo, setErrorMessage}: interfaceGetUser) {
+export default async function getUserRequisition({ setUserInfo, setErrorMessage }: interfaceGetUser) {
     try {
-        const response =await fetch(`${import.meta.env.VITE_API_URL}/getUser`, {
-            credentials:'include'
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/getUser`, {
+            credentials: 'include'
         })
         const data = await response.json()
         if (data?.Error) {

@@ -11,11 +11,12 @@ interface Profile {
 }
 interface interfaceHome {
     section: string;
-    userInfo: {
-        id: string
-        name: string
-        image_url: string | null
-    }
+    
+        userInfo: {
+    id: string
+    name: string
+    image_url: string | null
+} | null
     setSection: Dispatch<SetStateAction<string>>
     setErrorMessage: Dispatch<SetStateAction<string>>
 }
