@@ -1,14 +1,14 @@
-﻿from fastapi import Request
+﻿import re
+from fastapi import Request
 from fastapi.responses import JSONResponse
 from Database.Conn.user import connect_database, poolUser
 from Database.Conn.release_database import release_database
 
 PUBLIC_ROUTES = {
-    ("GET", "/checkUser"),
-    ("POST", "/createAccount"),
-    ("POST", "/createAccount/googleAuth"),
+    ("GET", "/checkuser"),
+    ("POST", "/createaccount"),
+    ("POST", "/createaccount/googleauth"),
 }
-
 
 def verify_session_token(token: str | None) -> bool:
     if not token:
@@ -23,13 +23,12 @@ def verify_session_token(token: str | None) -> bool:
     finally:
         release_database(conn, cursor, poolUser)
 
-
 async def AuthMiddleware(request: Request, call_next):
     if request.method == "OPTIONS":
         return await call_next(request)
 
-    path = request.url.path.rstrip("/") or "/"
-    if (request.method, path) in PUBLIC_ROUTES:
+    normalized_path = re.sub(r"/+", "/", request.url.path).rstrip("/").lower() or "/"
+    if (request.method.upper(), normalized_path) in PUBLIC_ROUTES:
         return await call_next(request)
 
     token = request.cookies.get("user_session_token")
