@@ -15,6 +15,7 @@ declare global {
                 parameters: {
                     sitekey: string;
                     size: "invisible" | "normal";
+                    theme?: "light" | "dark";
                     callback: (token: string) => void;
                     "expired-callback"?: () => void;
                     "error-callback"?: () => void;

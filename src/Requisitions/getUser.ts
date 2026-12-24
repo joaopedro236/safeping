@@ -20,6 +20,6 @@ export default async function getUserRequisition({ setUserInfo, setErrorMessage 
             setUserInfo(data)
         }
     } catch (error) {
-        setErrorMessage(error)
+        setErrorMessage(error instanceof Error ? error.message : String(error))
     }
 }

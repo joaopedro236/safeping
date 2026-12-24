@@ -85,7 +85,6 @@ export default function Home({ section, userInfo, setSection, setErrorMessage }:
                     <Message
                         userInfo={userInfo}
                         selectedUser={selectedUser}
-                        setErrorMessage={setErrorMessage}
                     />
 
                 </div>

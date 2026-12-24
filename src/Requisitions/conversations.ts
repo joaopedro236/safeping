@@ -1,4 +1,11 @@
 import type { Dispatch, SetStateAction } from 'react'
+interface Profile {
+    id: string
+    name: string
+    image_url: string | null
+    last_message: string | null
+}
+
 interface interfacesConversations {
     setErrorMessage:Dispatch<SetStateAction<string>>;
     setUserFriendInfo: Dispatch<SetStateAction<Profile[]>>
@@ -14,6 +21,6 @@ export default async function conversationsRequisition({setErrorMessage, setUser
         }
         setUserFriendInfo(data)   
     } catch (error) {
-        setErrorMessage(error)
+        setErrorMessage(error instanceof Error ? error.message : String(error))
     }
 }

@@ -16,6 +16,6 @@ export default async function checkUserRequisition({setCheckUser, setErrorMessag
             setCheckUser(true)
         }
     } catch (error) {
-        setErrorMessage(error)
+        setErrorMessage(error instanceof Error ? error.message : String(error))
     }
 }

@@ -2,7 +2,7 @@
     interface Profile {
         id:string;
         name: string;
-        image_url: string;
+        image_url: string | null;
     }
 
     interface interfaceSearch {
@@ -33,6 +33,6 @@
                 setProfiles(data?.profiles ?? [])
             }
         } catch (error) {
-            setErrorMessage(error)
+            setErrorMessage(error instanceof Error ? error.message : String(error))
         }
     }

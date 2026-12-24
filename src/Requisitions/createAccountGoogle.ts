@@ -23,10 +23,7 @@ export default async function createAccountGoogleRequisition({ data, setLoading,
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    credential: data.credential,
-                    password: data.password,
-
-                    recaptcha_token: data.recaptcha_token
+                    credential: data.credential
                 })
             }
         )

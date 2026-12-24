@@ -48,7 +48,6 @@ function App() {
             section={section}
             userInfo={userInfo}
             selectedUser={selectedUser}
-            setErrorMessage={setErrorMessage}
           />
         }
         <Navbar setSection={setSection} />

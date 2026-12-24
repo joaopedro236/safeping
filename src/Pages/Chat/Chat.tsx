@@ -13,14 +13,12 @@ interface interfaceChat {
         name: string
         image_url: string | null
     }
-    setErrorMessage: React.Dispatch<React.SetStateAction<string>>
 }
 
 export default function Chat({
     section,
     userInfo,
-    selectedUser,
-    setErrorMessage
+    selectedUser
 }: interfaceChat) {
     return (
         <>
@@ -28,7 +26,6 @@ export default function Chat({
                 <Message
                     userInfo={userInfo}
                     selectedUser={selectedUser}
-                    setErrorMessage={setErrorMessage}
                 />
             </section>
         </>
