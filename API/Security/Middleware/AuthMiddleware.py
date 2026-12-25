@@ -6,6 +6,7 @@ from Database.Conn.user import connect_database, poolUser
 from Database.Conn.release_database import release_database
 
 PUBLIC_ROUTES = {
+    ("GET", "/"),
     ("GET", "/checkuser"),
     ("POST", "/createaccount"),
     ("POST", "/createaccount/googleauth"),
@@ -13,6 +14,7 @@ PUBLIC_ROUTES = {
     ("GET", "/redoc"),
     ("GET", "/openapi.json"),
     ("GET", "/docs/oauth2-redirect"),
+    ("GET", "/favicon.ico"),
 }
 
 
@@ -46,11 +48,8 @@ async def AuthMiddleware(request: Request, call_next):
 
     path = re.sub(r"/+", "/", request.url.path).rstrip("/").lower() or "/"
 
-    for public_method, public_path in PUBLIC_ROUTES:
-        if method == public_method and (
-            path == public_path or path.endswith(public_path)
-        ):
-            return await call_next(request)
+    if (method, path) in PUBLIC_ROUTES:
+        return await call_next(request)
 
     token = request.cookies.get("user_session_token")
 
