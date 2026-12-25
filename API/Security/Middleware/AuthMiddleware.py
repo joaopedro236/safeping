@@ -11,6 +11,7 @@ PUBLIC_ROUTES = {
     ("POST", "/createaccount/googleauth"),
 }
 
+
 def verify_session_token(token: str | None) -> bool:
     if not token:
         return False
@@ -40,13 +41,11 @@ async def AuthMiddleware(request: Request, call_next):
     method = request.method.upper()
     path = re.sub(r"/+", "/", request.url.path).rstrip("/").lower() or "/"
 
-    public_routes = {
-        (public_method.upper(), public_path.rstrip("/").lower() or "/")
-        for public_method, public_path in PUBLIC_ROUTES
-    }
-
-    if (method, path) in public_routes:
-        return await call_next(request)
+    for public_method, public_path in PUBLIC_ROUTES:
+        if method == public_method and (
+            path == public_path or path.endswith(public_path)
+        ):
+            return await call_next(request)
 
     token = request.cookies.get("user_session_token")
 
