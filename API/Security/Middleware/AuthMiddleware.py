@@ -43,8 +43,11 @@ async def AuthMiddleware(request: Request, call_next):
         r"/+", "/", request.url.path
     ).rstrip("/").lower() or "/"
 
-    if (method, normalized_path) in PUBLIC_ROUTES:
-        return await call_next(request)
+if any(
+    method == public_method and normalized_path == public_path.lower().rstrip("/")
+    for public_method, public_path in PUBLIC_ROUTES
+):
+    return await call_next(request)
 
     token = request.cookies.get("user_session_token")
 
