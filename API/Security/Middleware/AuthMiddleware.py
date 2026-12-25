@@ -1,5 +1,4 @@
-﻿
-import re
+﻿import re
 from fastapi import Request
 from fastapi.responses import JSONResponse
 from Database.Conn.user import connect_database, poolUser
@@ -9,6 +8,10 @@ PUBLIC_ROUTES = {
     ("GET", "/checkuser"),
     ("POST", "/createaccount"),
     ("POST", "/createaccount/googleauth"),
+    ("GET", "/docs"),
+    ("GET", "/redoc"),
+    ("GET", "/openapi.json"),
+    ("GET", "/docs/oauth2-redirect"),
 }
 
 
@@ -21,10 +24,7 @@ def verify_session_token(token: str | None) -> bool:
 
     try:
         conn, cursor = connect_database()
-        cursor.execute(
-            "SELECT id FROM users WHERE session_token = %s",
-            (token,)
-        )
+        cursor.execute("SELECT id FROM users WHERE session_token = %s", (token,))
         return cursor.fetchone() is not None
 
     except Exception:
@@ -46,16 +46,19 @@ async def AuthMiddleware(request: Request, call_next):
             path == public_path or path.endswith(public_path)
         ):
             return await call_next(request)
-
+    if method == "GET" and path in {
+        "/checkuser",
+        "/docs",
+        "/redoc",
+        "/openapi.json",
+        "/docs/oauth2-redirect",
+    }:
+        return await call_next(request)
     token = request.cookies.get("user_session_token")
 
     if not verify_session_token(token):
         return JSONResponse(
-            status_code=401,
-            content={
-                "Status": False,
-                "Message": "Unauthorized"
-            }
+            status_code=401, content={"Status": False, "Message": "Unauthorized"}
         )
 
     return await call_next(request)
