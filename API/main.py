@@ -9,6 +9,7 @@ from Routers.User.createAccoutGoogle import router as createAccountGoogle
 from Routers.User.searchProfile import router as searchProfile
 from Routers.User.getUser import router as getUser
 
+from fastapi.middleware.gzip import GZipMiddleware
 from Routers.Chat.Chat import router as Chat
 from Routers.Chat.conversations import router as conversations
 
@@ -92,7 +93,7 @@ class WSAuthMiddleware:
 
         await self.app(scope, receive, send)
 
-
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(WSAuthMiddleware)
 
 
