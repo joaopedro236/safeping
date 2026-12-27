@@ -45,21 +45,31 @@ async def chat(websocket: WebSocket, room_id: str, user_id: str, receiver_id: st
                         )
                 continue
             elif data.get("type") == "delete":
+
+                message_id = int(data.get("id"))
+
                 deleteMessage = await asyncio.to_thread(
-                    delete, int(data.get("id")), int(user_id)
+                    delete, message_id, int(user_id)
                 )
+
                 if deleteMessage.get("Status"):
-                    await websocket.send_json(
-                        {"type": "delete", "Status": True, "id": data.get("id")}
-                    )
+
+                    for uid, conn in list(active_rooms[room_id].items()):
+                        try:
+                            await conn.send_json({
+                                "type": "delete",
+                                "Status": True,
+                                "id": message_id
+                            })
+                        except Exception as e:
+                            print(f"Erro ao enviar exclusão para {uid}: {e}")
+
                 else:
-                    await websocket.send_json(
-                        {
-                            "type": "delete",
-                            "Status": False,
-                            "Error": deleteMessage.get("Error"),
-                        }
-                    )
+                    await websocket.send_json({
+                        "type": "delete",
+                        "Status": False,
+                        "Error": deleteMessage.get("Error")
+                    })
 
                 continue
             crypt_message = aes_encrypt(data["message"])
