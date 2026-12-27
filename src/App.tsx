@@ -19,7 +19,7 @@ function App() {
 
   const [errorMessage, setErrorMessage] = useState('')
   const [checkUser, setCheckUser] = useState(false)
-  const [section, setSection] = useState('home')
+  const [section, setSection] = useState('app')
 
   const [userInfo, setUserInfo] = useState<User | null>(null);
   const [selectedUser, setSelectedUser] = useState<{
@@ -32,6 +32,7 @@ function App() {
   }, [])
   useEffect(() => {
     if (!checkUser) return
+    setSection('home')
     getUserRequisition({ setUserInfo, setErrorMessage })
   }, [checkUser])
   return (

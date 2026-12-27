@@ -2,22 +2,46 @@ body {
     width: 100%;
     min-height: 100vh;
     color: white;
-    padding-top:15px;
+    padding-top: 15px;
     background: var(--bg-primary);
 
 }
+
 .grecaptcha-badge {
-  visibility: hidden;
+    visibility: hidden;
 }
+
 main {
-    padding-top:calc(50px);
+    padding-top: calc(50px);
 }
+
 .--bg-primary {
     background: var(--bg-primary);
 }
+
 section {
     padding-top: 10px;
 }
-button, a {
+
+button,
+a {
     cursor: pointer;
+}
+.active {
+    cursor: pointer;
+    width:100%;
+    padding: 10px;
+    transition: background-color 0.2s ease-in;
+    border-radius: 10px;
+}
+.active:active {
+    background-color: rgba(255, 255, 255, 0.226);
+}
+
+
+@media (hover:hover) {
+    .active:hover {
+        background-color: rgba(255, 255, 255, 0.226);
+
+    }
 }

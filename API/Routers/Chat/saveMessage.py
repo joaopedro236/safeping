@@ -8,10 +8,14 @@ def save_database(message, idSender, idRecipient):
         conn,cursor = connect_database()
         cursor.execute("""
             INSERT INTO public.messages (sender_id, receiver_id, content)
-            VALUES(%s,%s,%s)
-        """, ( idSender, idRecipient,message))
+            VALUES (%s, %s, %s)
+            RETURNING id
+        """, (idSender, idRecipient, message))
+
+        message_id = cursor.fetchone()[0]
         conn.commit()
-        return {"Status": True}
+
+        return {"Status": True, "id": message_id}
     except Exception as e:
         return {'Status': False, 'Error': str(e)}
     finally:

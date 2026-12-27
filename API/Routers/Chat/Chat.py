@@ -7,6 +7,8 @@ from Routers.Chat.getHistoryChat import get_history
 from Security.Crypt.decrypt import aes_decrypt
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from Routers.Chat.deleteMessage import delete
+
 router = APIRouter()
 active_rooms = {}
 
@@ -18,21 +20,38 @@ async def chat(websocket: WebSocket, room_id: str, user_id: str, receiver_id: st
         active_rooms[room_id] = {}
 
     active_rooms[room_id][user_id] = websocket
-    history = await asyncio.to_thread(get_history, user_id, receiver_id)
-    for item in history:
-        item["content"] = aes_decrypt(item["content"])
-    await websocket.send_json({"type": "history", "messages": history})
     try:
+        history = await asyncio.to_thread(get_history, user_id, receiver_id)
+        for item in history:
+            item["content"] = aes_decrypt(item["content"])
+        await websocket.send_json({"type": "history", "messages": history})
         while True:
             message = await websocket.receive_text()
             data = json.loads(message)
             if data.get("type") == "typing":
                 for uid, conn in active_rooms[room_id].items():
                     if uid != user_id:
-                        await conn.send_json({
-                            "type": "typing",
-                            "typing": data["typing"]
-                        })
+                        await conn.send_json(
+                            {"type": "typing", "typing": data["typing"]}
+                        )
+                continue
+            elif data.get("type") == "delete":
+                deleteMessage = await asyncio.to_thread(
+                    delete, int(data.get("id")), int(user_id)
+                )
+                if deleteMessage.get("Status"):
+                    await websocket.send_json(
+                        {"type": "delete", "Status": True, "id": data.get("id")}
+                    )
+                else:
+                    await websocket.send_json(
+                        {
+                            "type": "delete",
+                            "Status": False,
+                            "Error": deleteMessage.get("Error"),
+                        }
+                    )
+
                 continue
             crypt_message = aes_encrypt(data["message"])
             save = await asyncio.to_thread(
@@ -46,9 +65,15 @@ async def chat(websocket: WebSocket, room_id: str, user_id: str, receiver_id: st
 
             for uid, conn in active_rooms[room_id].items():
                 if uid != user_id:
-                    now = datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat()       
+                    now = datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat()
                     await conn.send_json(
-                        {"type": "message", "sender_id": user_id, "message": data["message"], 'created_at': now}
+                        {
+                            "type": "message",
+                            "id": save["id"],
+                            "sender_id": user_id,
+                            "message": data["message"],
+                            "created_at": now,
+                        }
                     )
     except WebSocketDisconnect:
         print(f"{user_id} desconectou")

@@ -55,7 +55,16 @@ export default function Message({ userInfo, selectedUser }: Props) {
     const [isTyping, setIsTyping] = useState(false)
     const [message, setMessage] = useState("")
     const [messages, setMessages] = useState<ChatMessage[]>([])
+    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const [startOptions, setStartOptions] = useState<number | null>(null);
 
+    const startClick = (id: number) => {
+        timerRef.current = setTimeout(() => {
+            setStartOptions(id);
+        }, 1000);
+    };
+
+    
     const ws = useRef<WebSocket | null>(null)
     const bottomRef = useRef<HTMLDivElement>(null)
 
@@ -64,7 +73,6 @@ export default function Message({ userInfo, selectedUser }: Props) {
     useEffect(() => {
         const wsBaseUrl = import.meta.env.VITE_API_URL.replace(/^http/, "ws");
         const socket = new WebSocket(`${wsBaseUrl}/ws/${roomId}/${userInfo.id}/${selectedUser.id}`);
-
 
         ws.current = socket
 
@@ -85,12 +93,17 @@ export default function Message({ userInfo, selectedUser }: Props) {
                     }))
                 )
             }
-
+            if (data.type === "delete" && data.Status) {
+                setMessages(prev =>
+                    prev.filter(msg => msg.id !== data.id)
+                )
+                return
+            }
             if (data.type === "message") {
                 setMessages(prev => [
                     ...prev,
                     {
-                        id: Date.now() + Math.random(),
+                        id: data.id,
                         user_id: String(data.sender_id),
                         text: data.message,
 
@@ -159,6 +172,13 @@ export default function Message({ userInfo, selectedUser }: Props) {
         window.addEventListener("scroll", handleScroll)
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
+    const deleteMessage = (id: number) => {
+        if (!ws.current) return
+        ws.current.send(JSON.stringify({
+            type: "delete",
+            id: id
+        }))
+    }
     return (
         <div className="dark  flex h-full min-h-screen w-full justify-center overflow-hidden bg-[#0b0b0b] text-white "> <div className="flex h-full w-full max-w-[1100px] min-h-0 flex-col ">
 
@@ -178,9 +198,9 @@ export default function Message({ userInfo, selectedUser }: Props) {
                     </Avatar>
 
                     <div>
-                        <h1 className="text-[15px] font-semibold">
+                        <p className="text-[15px] font-semibold">
                             {selectedUser.name}
-                        </h1>
+                        </p>
 
                         {isTyping && (
                             <p className="text-xs text-gray-500">
@@ -232,26 +252,64 @@ export default function Message({ userInfo, selectedUser }: Props) {
                                         {sender.name}
                                     </MessageHeader>
 
-                                    <BubbleGroup>
+                                    <BubbleGroup className="relative ">
+
                                         <Bubble
                                             align={isMine ? "end" : "start"}
                                             variant="muted"
                                             className="max-w-full"
                                         >
                                             <BubbleContent
-                                                className={`rounded-[20px] px-5 py-3 text-[15px] leading-7 ${isMine
-                                                    ? "!bg-[#292929] !text-[#f5f5f5]"
-                                                    : "!bg-[#1c1c1c] !text-[#e8e8e8]"
+                                                tabIndex={0}
+                                                onMouseDown={() => startClick(item.id)}
+                                                onMouseUp={() => {
+                                                    if (timerRef.current) {
+                                                        clearTimeout(timerRef.current);
+                                                        timerRef.current = null;
+                                                    }
+                                                }}
+                                                onBlur={() => {
+                                                    if (timerRef.current) {
+                                                        clearTimeout(timerRef.current);
+                                                        timerRef.current = null;
+                                                    }
+                                                }}
+                                                className={`outline-none rounded-[20px] px-5 py-3 text-[15px] cursor-pointer leading-7 ${isMine ? "!bg-[#292929] !text-[#f5f5f5]" : "!bg-[#1c1c1c] !text-[#e8e8e8]"
                                                     }`}
                                             >
-                                                <p className="whitespace-pre-wrap break-words">
-                                                    {item.text}
-                                                </p>
+                                                <p className="whitespace-pre-wrap break-words">{item.text}</p>
                                             </BubbleContent>
+
                                         </Bubble>
                                         <p className="text-xs text-gray-500">
                                             {item.created_at?.slice(11, 16) || item.created_at}
                                         </p>
+                                        {startOptions === item.id && (
+                                            <div
+                                                onMouseDown={(e) => e.preventDefault()}
+                                                className="options absolute top-[75px] right-0 z-50 flex flex-col gap-3 rounded-sm bg-[#1f1f1f] p-2 w-max whitespace-nowrap"
+                                            >
+                                                <p onClick={() => console.log("Editar")} className="cursor-pointer">
+                                                    Editar mensagem
+                                                </p>
+
+                                                <p onClick={() => console.log("Emoji")} className="cursor-pointer">
+                                                    Emoji
+                                                </p>
+
+                                                <p
+                                                    onClick={() => {
+                                                        deleteMessage(item.id);
+                                                        setStartOptions(null);
+                                                    }}
+                                                    className="cursor-pointer"
+                                                >
+                                                    Deletar Mensagem
+                                                </p>
+                                            </div>
+                                        )}
+
+
                                     </BubbleGroup>
 
                                 </MessageContent>
@@ -267,6 +325,7 @@ export default function Message({ userInfo, selectedUser }: Props) {
             </main>
             {showButton && (
                 <button
+                    type="button"
                     onClick={() => window.scrollTo({
                         top: document.documentElement.scrollHeight,
                         behavior: "smooth"
@@ -281,6 +340,7 @@ export default function Message({ userInfo, selectedUser }: Props) {
             >
                 <div className="mx-auto flex min-h-[60px] w-full items-center gap-4 lg:rounded-[10px]!  bg-[#202020] px-6 py-3">
                     <button
+                        type="button"
                         className="size-11 ml-2! max-[500px]:size-10! flex items-center justify-center cursor-pointer border-1 rounded-full"
                         onClick={() => setShowEmoji((prev) => !prev)}><svg
                             viewBox="0 0 24 24"

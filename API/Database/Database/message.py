@@ -8,7 +8,7 @@ def database():
         conn, cursor = connect_database()
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS public.messages (
-    id SERIAL PRIMARY KEY,
+    id SERIAL PR MARY KEY,
     sender_id INTEGER NOT NULL REFERENCES public.users(id),
     receiver_id INTEGER NOT NULL REFERENCES public.users(id),
     content TEXT NOT NULL,
