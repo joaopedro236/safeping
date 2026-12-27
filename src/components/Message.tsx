@@ -82,7 +82,7 @@ export default function Message({ userInfo, selectedUser }: Props) {
     const roomId = [userInfo.id, selectedUser.id].sort().join("_")
 
     useEffect(() => {
-        const wsBaseUrl = import.meta.env.VITE_API_URL.replace(/^http/, "wss");
+        const wsBaseUrl = import.meta.env.VITE_API_URL.replace(/^http/, "ws");
         const socket = new WebSocket(`${wsBaseUrl}/ws/${roomId}/${userInfo.id}/${selectedUser.id}`);
 
         ws.current = socket
