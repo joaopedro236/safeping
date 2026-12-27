@@ -20,6 +20,15 @@ async def chat(websocket: WebSocket, room_id: str, user_id: str, receiver_id: st
         active_rooms[room_id] = {}
 
     active_rooms[room_id][user_id] = websocket
+    authenticated_user_id = websocket.scope.get("user_id")
+
+    if not authenticated_user_id:
+        await websocket.close(code=1008)
+        return
+
+    if str(user_id) != str(authenticated_user_id):
+        await websocket.close(code=1008)
+        return
     try:
         history = await asyncio.to_thread(get_history, user_id, receiver_id)
         for item in history:
