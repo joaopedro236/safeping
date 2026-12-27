@@ -59,19 +59,30 @@ export default function Message({ userInfo, selectedUser }: Props) {
     const [startOptions, setStartOptions] = useState<number | null>(null);
 
     const startClick = (id: number) => {
+        if (timerRef.current) {
+            clearTimeout(timerRef.current);
+        }
+
         timerRef.current = setTimeout(() => {
             setStartOptions(id);
-        }, 1000);
+        }, 600);
     };
 
-    
+    const cancelClick = () => {
+        if (timerRef.current) {
+            clearTimeout(timerRef.current);
+            timerRef.current = null;
+        }
+    };
+
+
     const ws = useRef<WebSocket | null>(null)
     const bottomRef = useRef<HTMLDivElement>(null)
 
     const roomId = [userInfo.id, selectedUser.id].sort().join("_")
 
     useEffect(() => {
-        const wsBaseUrl = import.meta.env.VITE_API_URL.replace(/^http/, "ws");
+        const wsBaseUrl = import.meta.env.VITE_API_URL.replace(/^http/, "wss");
         const socket = new WebSocket(`${wsBaseUrl}/ws/${roomId}/${userInfo.id}/${selectedUser.id}`);
 
         ws.current = socket
@@ -258,26 +269,24 @@ export default function Message({ userInfo, selectedUser }: Props) {
                                             align={isMine ? "end" : "start"}
                                             variant="muted"
                                             className="max-w-full"
+                                        ><BubbleContent
+                                            tabIndex={0}
+                                            onPointerDown={() => startClick(item.id)}
+                                            onPointerUp={cancelClick}
+                                            onPointerLeave={cancelClick}
+                                            onPointerCancel={cancelClick}
+                                            onContextMenu={(e) => {
+                                                e.preventDefault();
+                                                setStartOptions(item.id);
+                                            }}
+                                            className={`outline-none rounded-[20px] px-5 py-3 text-[15px] cursor-pointer leading-7 ${isMine
+                                                    ? "!bg-[#292929] !text-[#f5f5f5]"
+                                                    : "!bg-[#1c1c1c] !text-[#e8e8e8]"
+                                                }`}
                                         >
-                                            <BubbleContent
-                                                tabIndex={0}
-                                                onMouseDown={() => startClick(item.id)}
-                                                onMouseUp={() => {
-                                                    if (timerRef.current) {
-                                                        clearTimeout(timerRef.current);
-                                                        timerRef.current = null;
-                                                    }
-                                                }}
-                                                onBlur={() => {
-                                                    if (timerRef.current) {
-                                                        clearTimeout(timerRef.current);
-                                                        timerRef.current = null;
-                                                    }
-                                                }}
-                                                className={`outline-none rounded-[20px] px-5 py-3 text-[15px] cursor-pointer leading-7 ${isMine ? "!bg-[#292929] !text-[#f5f5f5]" : "!bg-[#1c1c1c] !text-[#e8e8e8]"
-                                                    }`}
-                                            >
-                                                <p className="whitespace-pre-wrap break-words">{item.text}</p>
+                                                <p className="whitespace-pre-wrap break-words">
+                                                    {item.text}
+                                                </p>
                                             </BubbleContent>
 
                                         </Bubble>
