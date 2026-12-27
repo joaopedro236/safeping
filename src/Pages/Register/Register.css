@@ -8,7 +8,9 @@
     justify-content: center;
     padding: 24px;
     background: #0d1117;
-    overflow: visible;
+    overflow-x: clip;
+    overflow-y: auto;
+    box-sizing: border-box;
     font-family: 'Inter', sans-serif;
 }
 
@@ -18,6 +20,8 @@
     z-index: 0;
     opacity: 0.35;
     pointer-events: none;
+    overflow: hidden;
+    max-width: 100%;
 }
 
 .Register form {
@@ -25,6 +29,8 @@
     z-index: 1;
     width: 100%;
     max-width: 390px;
+    min-width: 0;
+    box-sizing: border-box;
     padding: 34px;
     display: flex;
     flex-direction: column;
@@ -60,6 +66,8 @@
 
 .Register form input {
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     height: 46px;
     padding: 0 13px;
     background: #0d1117;
@@ -86,93 +94,101 @@
 }
 
 .recaptcha-wrapper {
-  width: 100%;
-  max-width: 304px;
-  margin: 2px auto;
+    width: 100%;
+    max-width: 304px;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 2px auto;
 }
 
 .recaptcha-check {
-  width: 100%;
-  height: 54px;
-  padding: 0 13px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #151a23;
-  border: 1px solid #303846;
-  border-radius: 7px;
-  color: #e5e7eb;
-  font: inherit;
-  cursor: pointer;
-  transition: .2s;
+    width: 100%;
+    min-width: 0;
+    height: 54px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    background: #151a23;
+    border: 1px solid #303846;
+    border-radius: 7px;
+    color: #e5e7eb;
+    font: inherit;
+    cursor: pointer;
+    transition: .2s;
 }
 
 .recaptcha-check:hover:not(:disabled) {
-  border-color: #64748b;
-  background: #1b2230;
+    border-color: #64748b;
+    background: #1b2230;
 }
 
 .recaptcha-checkbox {
-  width: 21px;
-  height: 21px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border: 2px solid #788397;
-  border-radius: 4px;
-  color: #4ade80;
-  font-size: 15px;
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid #788397;
+    border-radius: 4px;
+    color: #4ade80;
+    font-size: 15px;
 }
 
 .recaptcha-checkbox.verified {
-  border-color: #4ade80;
-  background: #263f35;
+    border-color: #4ade80;
+    background: #263f35;
 }
 
 .recaptcha-label {
-  font-size: 13px;
+    font-size: 13px;
+    min-width: 0;
 }
 
 .recaptcha-brand {
-  margin-left: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: #929baa;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #929baa;
+    flex-shrink: 0;
 }
 
 .recaptcha-brand img {
-  width: 25px;
-  height: 25px;
+    width: 25px;
+    height: 25px;
 }
 
 .recaptcha-brand small {
-  font-size: 8px;
+    font-size: 8px;
 }
 
 .recaptcha-spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid #64748b;
-  border-top-color: #4ade80;
-  border-radius: 50%;
-  animation: recaptcha-spin .7s linear infinite;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #64748b;
+    border-top-color: #4ade80;
+    border-radius: 50%;
+    animation: recaptcha-spin .7s linear infinite;
 }
 
 .recaptcha-legal {
-  margin: 5px 0 0;
-  color: #737f90;
-  font-size: 9px;
-  text-align: center;
+    margin: 5px 0 0;
+    color: #737f90;
+    font-size: 9px;
+    text-align: center;
 }
 
 .recaptcha-legal a {
-  color: #a5b4fc;
-  text-decoration: none;
+    color: #a5b4fc;
+    text-decoration: none;
 }
 
 @keyframes recaptcha-spin {
-  to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .Register form > button {
