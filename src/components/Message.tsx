@@ -279,24 +279,37 @@ export default function Message({ userInfo, selectedUser }: Props) {
                                                 e.preventDefault();
                                                 setStartOptions(item.id);
                                             }}
-                                            className={`outline-none rounded-[20px] px-5 py-3 text-[15px] cursor-pointer leading-7 ${isMine
+                                            className={`
+    select-none
+    touch-none
+    [-webkit-touch-callout:none]
+    [-webkit-user-select:none]
+    [user-select:none]
+    outline-none
+    rounded-[20px]
+    px-5 py-3
+    text-[15px]
+    cursor-pointer
+    leading-7
+    ${isMine
                                                     ? "!bg-[#292929] !text-[#f5f5f5]"
                                                     : "!bg-[#1c1c1c] !text-[#e8e8e8]"
-                                                }`}
+                                                }
+`}
                                         >
                                                 <p className="whitespace-pre-wrap break-words">
                                                     {item.text}
                                                 </p>
                                             </BubbleContent>
-
                                         </Bubble>
+
                                         <p className="text-xs text-gray-500">
                                             {item.created_at?.slice(11, 16) || item.created_at}
                                         </p>
                                         {startOptions === item.id && (
                                             <div
                                                 onMouseDown={(e) => e.preventDefault()}
-                                                className="options absolute top-[75px] right-0 z-50 flex flex-col gap-3 rounded-sm bg-[#1f1f1f] p-2 w-max whitespace-nowrap"
+                                                className="options absolute top-[75px] right-0 z-50 flex flex-col gap-3 rounded-sm bg-[#1f1f1f] p-3! w-max whitespace-nowrap"
                                             >
                                                 <p onClick={() => console.log("Editar")} className="cursor-pointer">
                                                     Editar mensagem
