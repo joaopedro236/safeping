@@ -2,7 +2,7 @@
 from fastapi import FastAPI, Request, WebSocket
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-
+from fastapi.responses import ORJSONResponse
 from Routers.User.createAccount import router as createAccount
 from Routers.User.checkUser import router as checkUser
 from Routers.User.createAccoutGoogle import router as createAccountGoogle
@@ -34,7 +34,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(lifespan=lifespan,default_response_class=ORJSONResponse)
 
 
 raw_urls = os.getenv("FRONTEND_URLS")
