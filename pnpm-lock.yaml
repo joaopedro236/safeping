@@ -32,6 +32,9 @@ importers:
       emoji-picker-react:
         specifier: ^5.3.0
         version: 5.3.0(react@19.3.1)
+      gif-picker-react:
+        specifier: ^2.0.0
+        version: 2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.92.0
         version: 1.92.0(@types/react@19.3.4)(react@19.3.1)
@@ -1091,6 +1094,12 @@ packages:
   get-stream@9.0.1:
     resolution: {integrity: sha512-kVCxPF3vQM/N0B1PmoqVUqgHP+EeVjmZSQn+1oCRPxd2P21P2F19lIgbR3HBosbB1PUhOAoctJnfEn2GbN2eZA==}
     engines: {node: '>=18'}
+
+  gif-picker-react@2.0.0:
+    resolution: {integrity: sha512-kY5969XCJFPRKj1gF+LMY6OyLV5HNXZkR4h0fWBBYrJUKuh5ntcJetget8MBgKX/n+2kuu/hXW5IG0Yn9xgtDA==}
+    peerDependencies:
+      react: '>=17'
+      react-dom: '>=17'
 
   glob-parent@5.1.2:
     resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
@@ -2639,6 +2648,11 @@ snapshots:
     dependencies:
       '@sec-ant/readable-stream': 0.4.1
       is-stream: 4.0.1
+
+  gif-picker-react@2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   glob-parent@5.1.2:
     dependencies:

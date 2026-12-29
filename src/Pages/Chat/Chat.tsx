@@ -1,5 +1,6 @@
 
 import './chat.css'
+
 import Message from '@/components/Message'
 interface interfaceChat {
     section: string

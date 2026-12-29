@@ -12,7 +12,8 @@ def database():
     sender_id INTEGER NOT NULL REFERENCES public.users(id),
     receiver_id INTEGER NOT NULL REFERENCES public.users(id),
     content TEXT NOT NULL,
-    created_at TIME(0) DEFAULT (CURRENT_TIMESTAMP AT TIME ZONE 'America/Sao_Paulo')::TIME
+    created_at TIME(0) DEFAULT (CURRENT_TIMESTAMP AT TIME ZONE 'America/Sao_Paulo')::TIME,
+     gif text 
 );
 """)
         conn.commit()

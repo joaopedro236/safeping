@@ -44,7 +44,7 @@ def conversations(request: Request):
     JOIN public.users u ON u.id = c.user_id
 
     LEFT JOIN LATERAL (
-        SELECT m.content
+        SELECT m.content, m.gif
         FROM public.messages m
         WHERE
             (m.sender_id = (SELECT id FROM me) AND m.receiver_id = u.id)
@@ -69,6 +69,7 @@ def conversations(request: Request):
                     "name": row[2],
                     "image_url": row[3],
                     "last_message": aes_decrypt(row[4]) if row[4] else None,
+                    "last_gif": row[5],
                 }
             )
 
