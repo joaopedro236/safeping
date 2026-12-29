@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
-from Conn.redis import get_redis
+from Database.Conn.redis import get_redis
 from Security.Crypt.crypt import aes_encrypt
 from Security.Crypt.decrypt import aes_decrypt
 from Routers.Chat.saveMessage import save_database
