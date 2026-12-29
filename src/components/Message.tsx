@@ -126,6 +126,7 @@ export default function Message({ userInfo, selectedUser }: Props) {
             behavior: "smooth"
         })
     }, [messages])
+
     function handleSend(e: FormEvent<HTMLFormElement>) {
         e.preventDefault()
 
@@ -319,7 +320,6 @@ export default function Message({ userInfo, selectedUser }: Props) {
                             <GifPicker
                                 provider={Klipy(import.meta.env.VITE_KLIPY_API_KEY)}
                                 onGifClick={(gif) => {
-
                                     setSelectedGifUrl(gif)
                                     setShowGif(false)
                                 }}
