@@ -58,7 +58,6 @@ export default function Message({ userInfo, selectedUser }: Props) {
     const [isTyping, setIsTyping] = useState(false)
     const [message, setMessage] = useState("")
     const [messages, setMessages] = useState<ChatMessage[]>([])
-    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
     const [startOptions, setStartOptions] = useState<number | null>(null)
 
     const [showEmoji, setShowEmoji] = useState(false)
