@@ -277,45 +277,19 @@ export default function Message({ userInfo, selectedUser }: Props) {
                                                 variant="muted"
                                                 className="max-w-full"
                                             >
-                                                <BubbleContent
-                                                    tabIndex={0}
-                                                    onPointerDown={() => startClick(item.id)}
-                                                    onPointerUp={cancelClick}
-                                                    onPointerLeave={cancelClick}
-                                                    onPointerCancel={cancelClick}
-                                                    onContextMenu={(e) => {
-                                                        e.preventDefault()
-                                                        setStartOptions(item.id)
-                                                    }}
-                                                    className={`
-                                                            select-none
-                                                            touch-none
-                                                            [-webkit-touch-callout:none]
-                                                            [-webkit-user-select:none]
-                                                            [user-select:none]
-                                                            outline-none
-                                                            rounded-[20px]
-                                                            px-5 py-3
-                                                            text-[15px]
-                                                            cursor-pointer
-                                                            leading-7
-                                                            ${isMine
-                                                            ? "!bg-[#292929] !text-[#f5f5f5]"
-                                                            : "!bg-[#1c1c1c] !text-[#e8e8e8]"
-                                                        }
-                                                        `}
-                                                >
+                                                <BubbleContent>
+                                                    {item.text && (
+                                                        <p className="whitespace-pre-wrap break-words">
+                                                            {item.text}
+                                                        </p>
+                                                    )}
+
                                                     {item.gif && (
                                                         <img
                                                             src={item.gif}
                                                             alt="GIF"
                                                             className="mt-2 max-h-[250px] max-w-full rounded-xl object-contain"
                                                         />
-                                                    )}
-                                                    {item.text && (
-                                                        <p className="whitespace-pre-wrap break-words">
-                                                            {item.text}
-                                                        </p>
                                                     )}
                                                 </BubbleContent>
                                             </Bubble>
@@ -404,7 +378,7 @@ export default function Message({ userInfo, selectedUser }: Props) {
                     {selectedGifUrl && (
                         <div className="relative mb-3 ml-14 w-fit">
                             <img
-                                src={selectedGifUrl?.imageUrl}
+                                src={selectedGifUrl?.imageUrl || selectedGifUrl?.url}
                                 alt={selectedGifUrl?.description}
                                 className="max-h-[180px] max-w-[220px] rounded-xl object-contain border border-white/10"
                             />
