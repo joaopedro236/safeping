@@ -71,23 +71,6 @@ export default function Message({ userInfo, selectedUser }: Props) {
 
     const roomId = [userInfo.id, selectedUser.id].sort().join("_")
 
-    const startClick = (id: number) => {
-        if (timerRef.current) {
-            clearTimeout(timerRef.current)
-        }
-
-        timerRef.current = setTimeout(() => {
-            setStartOptions(id)
-        }, 600)
-    }
-
-    const cancelClick = () => {
-        if (timerRef.current) {
-            clearTimeout(timerRef.current)
-            timerRef.current = null
-        }
-    }
-
     useEffect(() => {
         const wsBaseUrl = import.meta.env.VITE_API_URL.replace(/^http/, "ws")
         const socket = new WebSocket(`${wsBaseUrl}/ws/${roomId}/${userInfo.id}/${selectedUser.id}`)
