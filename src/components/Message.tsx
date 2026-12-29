@@ -126,12 +126,12 @@ export default function Message({ userInfo, selectedUser }: Props) {
             behavior: "smooth"
         })
     }, [messages])
-
     function handleSend(e: FormEvent<HTMLFormElement>) {
         e.preventDefault()
 
         const text = message.trim()
         const gifUrl = selectedGifUrl?.imageUrl || selectedGifUrl?.url
+
         if (!text && !selectedGifUrl) return
         if (ws.current?.readyState !== WebSocket.OPEN) return
 
@@ -145,21 +145,6 @@ export default function Message({ userInfo, selectedUser }: Props) {
             message: text || "",
             gif: gifUrl || null
         }))
-
-        setMessages(prev => [
-            ...prev,
-            {
-                id: Date.now() + Math.random(),
-                user_id: userInfo.id,
-                text,
-                created_at: new Date().toLocaleTimeString("pt-BR", {
-                    timeZone: "America/Sao_Paulo",
-                    hour: "2-digit",
-                    minute: "2-digit"
-                }),
-                gif: gifUrl || null,
-            }
-        ])
 
         setMessage("")
         setSelectedGifUrl(null)
