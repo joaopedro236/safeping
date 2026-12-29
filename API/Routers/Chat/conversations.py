@@ -39,7 +39,8 @@ def conversations(request: Request):
         u.id,
         u.name,
         u.image_url,
-        last_message.content AS last_message
+last_message.content AS last_message,
+last_message.gif AS last_gif
     FROM contacts c
     JOIN public.users u ON u.id = c.user_id
 
