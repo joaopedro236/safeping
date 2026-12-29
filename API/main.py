@@ -13,7 +13,7 @@ from Routers.Chat.Chat import router as Chat
 from Routers.Chat.conversations import router as conversations
 
 from Database.Database.user import database as db_user
-from Conn.redis import connect_redis, close_redis
+from Database.Conn.redis import connect_redis, close_redis
 
 from Security.Middleware.AuthMiddleware import AuthMiddleware
 from Security.Middleware.AuthMiddlewareWS import auth_middlewareWS
