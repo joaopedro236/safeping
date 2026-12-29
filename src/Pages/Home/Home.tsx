@@ -23,9 +23,22 @@ interface interfaceHome {
 export default function Home({ section, userInfo, setSection, setErrorMessage }: interfaceHome) {
     const [userFriendInfo, setUserFriendInfo] = useState<Profile[]>([])
     useEffect(() => {
-        if (section !== 'home') return
-        conversationsRequisition({ setErrorMessage: setErrorMessage, setUserFriendInfo: setUserFriendInfo })
-    }, [section])
+  if (section !== 'home') return;
+
+  const fetchConversations = () => {
+    conversationsRequisition({ 
+      setErrorMessage, 
+      setUserFriendInfo 
+    });
+  };
+
+  fetchConversations();
+
+  const intervalId = setInterval(fetchConversations, 30000);
+
+  return () => clearInterval(intervalId);
+}, [section]);
+
     const [search, setSearch] = useState('')
     const filteredUsers = Array.isArray(userFriendInfo)
         ? userFriendInfo.filter(user =>

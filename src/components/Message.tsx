@@ -57,6 +57,8 @@ interface ChatMessage {
 export default function Message({ userInfo, selectedUser }: Props) {
     const [isTyping, setIsTyping] = useState(false)
     const [message, setMessage] = useState("")
+    const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
     const [messages, setMessages] = useState<ChatMessage[]>([])
     const [startOptions, setStartOptions] = useState<number | null>(null)
 
@@ -245,7 +247,17 @@ export default function Message({ userInfo, selectedUser }: Props) {
                                                 variant="muted"
                                                 className="max-w-full"
                                             >
-                                                <BubbleContent>
+                                                <BubbleContent
+                                                    tabIndex={0}
+                                                    onMouseDown={() => { timer.current = setTimeout(() => setStartOptions(item.id), 500) }}
+                                                    onMouseUp={() => timer.current && clearTimeout(timer.current)}
+                                                    onMouseLeave={() => timer.current && clearTimeout(timer.current)}
+                                                    onTouchStart={() => { timer.current = setTimeout(() => setStartOptions(item.id), 500) }}
+                                                    onTouchEnd={() => timer.current && clearTimeout(timer.current)}
+                                                    onBlur={() => setStartOptions(null)}
+                                                    className="select-none outline-none"
+                                                >
+
                                                     {item.text && (
                                                         <p className="whitespace-pre-wrap break-words">
                                                             {item.text}
