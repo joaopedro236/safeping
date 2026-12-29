@@ -1,4 +1,3 @@
-﻿
 from fastapi import FastAPI, Request, WebSocket
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,12 +13,13 @@ from Routers.Chat.Chat import router as Chat
 from Routers.Chat.conversations import router as conversations
 
 from Database.Database.user import database as db_user
+from Conn.redis import connect_redis, close_redis
 
 from Security.Middleware.AuthMiddleware import AuthMiddleware
 from Security.Middleware.AuthMiddlewareWS import auth_middlewareWS
 
 from contextlib import asynccontextmanager
-from collections import defaultdict 
+from collections import defaultdict
 import time
 import os
 
@@ -31,10 +31,12 @@ load_dotenv()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db_user()
+    await connect_redis()
     yield
+    await close_redis()
 
 
-app = FastAPI(lifespan=lifespan,default_response_class=ORJSONResponse)
+app = FastAPI(lifespan=lifespan, default_response_class=ORJSONResponse)
 
 
 raw_urls = os.getenv("FRONTEND_URLS")
@@ -93,12 +95,11 @@ class WSAuthMiddleware:
 
         await self.app(scope, receive, send)
 
+
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(WSAuthMiddleware)
 
-
 app.middleware("http")(AuthMiddleware)
-
 
 app.include_router(createAccount)
 app.include_router(createAccountGoogle)
