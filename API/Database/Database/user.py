@@ -12,7 +12,8 @@ def database():
     email TEXT NOT NULL UNIQUE,
     password TEXT NOT NULL,
     session_token UUID,
-    image_url text
+    image_url text,
+     blocked integer[]
 );""")
         conn.commit()
     except Exception:
@@ -20,7 +21,7 @@ def database():
             conn.rollback()
 
         return {"status": False, "error": "Erro Database"}
-
+        
     finally:
         if cursor:
             cursor.close()

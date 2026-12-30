@@ -88,6 +88,7 @@ function App() {
             section={section}
             userInfo={userInfo}
             selectedUser={selectedUser}
+            setSection={setSection}
           />
         )}
 

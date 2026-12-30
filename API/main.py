@@ -7,7 +7,7 @@ from Routers.User.checkUser import router as checkUser
 from Routers.User.createAccoutGoogle import router as createAccountGoogle
 from Routers.User.searchProfile import router as searchProfile
 from Routers.User.getUser import router as getUser
-
+from Routers.User.block import router as block
 from fastapi.middleware.gzip import GZipMiddleware
 from Routers.Chat.Chat import router as Chat
 from Routers.Chat.conversations import router as conversations
@@ -108,3 +108,4 @@ app.include_router(searchProfile)
 app.include_router(getUser)
 app.include_router(Chat)
 app.include_router(conversations)
+app.include_router(block)

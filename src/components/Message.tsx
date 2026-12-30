@@ -1,11 +1,11 @@
-
+    
 import { useState, useEffect, useRef, type FormEvent } from "react"
 import { Send } from "lucide-react"
 
 import EmojiPicker, { type EmojiClickData, Theme as EmojiTheme } from "emoji-picker-react"
 import { GifPicker } from "gif-picker-react"
 import { Klipy } from "gif-picker-react/providers/klipy"
-
+import {type Dispatch, type SetStateAction} from 'React'
 import {
     Avatar,
     AvatarImage,
@@ -44,6 +44,7 @@ interface Props {
         name: string
         image_url: string | null
     }
+    setSection: Dispatch<SetStateAction<string>>
 }
 
 interface ChatMessage {
@@ -54,7 +55,7 @@ interface ChatMessage {
     gif: string | null
 }
 
-export default function Message({ userInfo, selectedUser }: Props) {
+export default function Message({ userInfo, selectedUser, setSection }: Props) {
     const [isTyping, setIsTyping] = useState(false)
     const [message, setMessage] = useState("")
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -197,22 +198,42 @@ export default function Message({ userInfo, selectedUser }: Props) {
                             )}
                         </div>
                     </div>
-                    <button type="button" className="btn-block">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                            className="w-6 h-6"
-                        >
-                            <circle cx="12" cy="12" r="9" />
-                            <path d="M5.64 5.64l12.72 12.72" />
-                        </svg>
-                    </button>
+                    <div className='flex items-center gap-2'>
 
+
+                        <button type="button" className="btn-block">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={2}
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                                className="w-6 h-6"
+                            >
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M5.64 5.64l12.72 12.72" />
+                            </svg>
+                        </button>
+                        <button className="w-6 h-6.5" onClick={()=> setSection('home')}>
+                            <svg
+                                xmlns="http://w3.org"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="#E5E7EB"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+
+
+                        </button>
+                    </div>
 
                 </header>
 
@@ -261,20 +282,13 @@ export default function Message({ userInfo, selectedUser }: Props) {
                                             <Bubble
                                                 align={isMine ? "end" : "start"}
                                                 variant="default"
-                                                className={`max-w-full border-0! ${isMine
-                                                        ? "bg-[#3a3a3a]! text-white!"
-                                                        : "bg-[#222222]! text-white!"
-                                                    }`}
+                                                className="max-w-full"
                                             >
                                                 <BubbleContent
-                                                    tabIndex={0}
-                                                    onMouseDown={() => { timer.current = setTimeout(() => setStartOptions(item.id), 500) }}
-                                                    onMouseUp={() => timer.current && clearTimeout(timer.current)}
-                                                    onMouseLeave={() => timer.current && clearTimeout(timer.current)}
-                                                    onTouchStart={() => { timer.current = setTimeout(() => setStartOptions(item.id), 500) }}
-                                                    onTouchEnd={() => timer.current && clearTimeout(timer.current)}
-                                                    onBlur={() => setStartOptions(null)}
-                                                    className="select-none !outline-none !ring-0 !border-0 focus:!outline-none focus:!ring-0 focus:!border-0"
+                                                    className={`select-none !outline-none !ring-0 !border-0 focus:!outline-none focus:!ring-0 focus:!border-0 ${isMine
+                                                        ? "bg-[#3a3a3a]! text-white!"
+                                                        : "bg-[#222222]! text-white!"
+                                                        }`}
                                                 >
 
                                                     {item.text && (

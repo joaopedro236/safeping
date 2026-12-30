@@ -1,5 +1,6 @@
 
 import './chat.css'
+import {type Dispatch, type SetStateAction} from 'React'
 
 import Message from '@/components/Message'
 interface interfaceChat {
@@ -9,6 +10,7 @@ interface interfaceChat {
         name: string
         image_url: string | null
     }
+    setSection:Dispatch<SetStateAction<string>>
     selectedUser: {
         id: string
         name: string
@@ -19,7 +21,7 @@ interface interfaceChat {
 export default function Chat({
     section,
     userInfo,
-    selectedUser
+    selectedUser,setSection
 }: interfaceChat) {
     return (
         <>
@@ -27,6 +29,7 @@ export default function Chat({
                 <Message
                     userInfo={userInfo}
                     selectedUser={selectedUser}
+                    setSection={setSection}
                 />
             </section>
         </>

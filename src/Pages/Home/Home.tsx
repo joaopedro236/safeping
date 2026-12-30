@@ -96,6 +96,7 @@ export default function Home({ section, userInfo, setSection, setErrorMessage }:
             {section === 'none' && selectedUser &&userInfo && (
                 <div className="min-h-screen w-full flex flex-col">
                     <Message
+                        setSection={setSection}
                         userInfo={userInfo}
                         selectedUser={selectedUser}
                     />
