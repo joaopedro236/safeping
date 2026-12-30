@@ -1,11 +1,11 @@
-    
+
 import { useState, useEffect, useRef, type FormEvent } from "react"
 import { Send } from "lucide-react"
 
 import EmojiPicker, { type EmojiClickData, Theme as EmojiTheme } from "emoji-picker-react"
 import { GifPicker } from "gif-picker-react"
 import { Klipy } from "gif-picker-react/providers/klipy"
-import {type Dispatch, type SetStateAction} from 'React'
+import { type Dispatch, type SetStateAction } from 'React'
 import {
     Avatar,
     AvatarImage,
@@ -24,7 +24,7 @@ import {
     Marker,
     MarkerContent
 } from "@/components/ui/marker"
-
+import blockRequisition from "@/Requisitions/block"
 import {
     Message as MessageItem,
     MessageGroup,
@@ -45,6 +45,7 @@ interface Props {
         image_url: string | null
     }
     setSection: Dispatch<SetStateAction<string>>
+    setErrorMessage: Dispatch<SetStateAction<string>>
 }
 
 interface ChatMessage {
@@ -55,10 +56,9 @@ interface ChatMessage {
     gif: string | null
 }
 
-export default function Message({ userInfo, selectedUser, setSection }: Props) {
+export default function Message({ userInfo, selectedUser, setSection, setErrorMessage }: Props) {
     const [isTyping, setIsTyping] = useState(false)
     const [message, setMessage] = useState("")
-    const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
     const [messages, setMessages] = useState<ChatMessage[]>([])
     const [startOptions, setStartOptions] = useState<number | null>(null)
@@ -70,7 +70,7 @@ export default function Message({ userInfo, selectedUser, setSection }: Props) {
 
     const bottomRef = useRef<HTMLDivElement>(null)
     const ws = useRef<WebSocket | null>(null)
-
+    const [loading, setLoading] = useState(false)
     const roomId = [userInfo.id, selectedUser.id].sort().join("_")
 
     useEffect(() => {
@@ -201,7 +201,17 @@ export default function Message({ userInfo, selectedUser, setSection }: Props) {
                     <div className='flex items-center gap-2'>
 
 
-                        <button type="button" className="btn-block">
+                        <button type="button" className={`btn-block ${loading ? 'loading' : ''}`} onClick={async() => {
+                            const isBlocked = await blockRequisition({
+                                id: Number(userInfo.id), 
+                                name: userInfo.name,
+                                setErrorMessage,
+                                setLoading,
+                            });
+                            if (isBlocked) {
+                                setSection('home')
+                            }
+                        }}>
                             <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
@@ -216,7 +226,7 @@ export default function Message({ userInfo, selectedUser, setSection }: Props) {
                                 <path d="M5.64 5.64l12.72 12.72" />
                             </svg>
                         </button>
-                        <button className="w-6 h-6.5" onClick={()=> setSection('home')}>
+                        <button className="w-6 h-6.5" onClick={() => setSection('home')}>
                             <svg
                                 xmlns="http://w3.org"
                                 width="24"

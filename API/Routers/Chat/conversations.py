@@ -54,10 +54,17 @@ last_message.gif AS last_gif
         ORDER BY m.created_at DESC, m.id DESC
         LIMIT 1
     ) last_message ON TRUE
-
+WHERE NOT (
+    u.id = ANY(
+        COALESCE(
+            (SELECT blocked FROM public.users WHERE session_token = %s),
+            ARRAY[]::integer[]
+        )
+    )
+)
     ORDER BY u.name;
     """,
-            (session_token,),
+            (session_token, session_token),
         )
         rows = cursor.fetchall()
         conversations_list = []

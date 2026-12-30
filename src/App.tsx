@@ -89,6 +89,7 @@ function App() {
             userInfo={userInfo}
             selectedUser={selectedUser}
             setSection={setSection}
+            setErrorMessage={setErrorMessage}
           />
         )}
 

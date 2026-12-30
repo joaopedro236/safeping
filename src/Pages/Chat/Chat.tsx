@@ -11,6 +11,7 @@ interface interfaceChat {
         image_url: string | null
     }
     setSection:Dispatch<SetStateAction<string>>
+    setErrorMessage:Dispatch<SetStateAction<string>>
     selectedUser: {
         id: string
         name: string
@@ -21,7 +22,7 @@ interface interfaceChat {
 export default function Chat({
     section,
     userInfo,
-    selectedUser,setSection
+    selectedUser,setSection,setErrorMessage
 }: interfaceChat) {
     return (
         <>
@@ -30,6 +31,7 @@ export default function Chat({
                     userInfo={userInfo}
                     selectedUser={selectedUser}
                     setSection={setSection}
+                    setErrorMessage={setErrorMessage}
                 />
             </section>
         </>
