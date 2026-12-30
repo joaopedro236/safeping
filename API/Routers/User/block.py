@@ -18,17 +18,21 @@ def block(data: blockSchema, request: Request):
         cursor.execute(
             """
             UPDATE public.users AS u
-            SET blocked = COALESCE(u.blocked, '{}') || ARRAY[target.id]
+            SET blocked = CASE
+                WHEN target.id = ANY(COALESCE(u.blocked, '{}'))
+                THEN COALESCE(u.blocked, '{}')
+                ELSE array_append(COALESCE(u.blocked, '{}'), target.id)
+            END
             FROM public.users AS target
             WHERE u.session_token = %s
             AND target.id = %s
             AND target.name = %s
             AND u.id != target.id
-            AND NOT (target.id = ANY(COALESCE(u.blocked, '{}')))
             RETURNING u.id
             """,
             (session_token, data.id, data.name),
         )
+
         result = cursor.fetchone()
 
         if not result:
