@@ -1,0 +1,345 @@
+{
+  "version": "1.0.0",
+  "scannedAt": "2026-12-29T22:51:20.084Z",
+  "routes": [
+    "/"
+  ],
+  "url": "http://localhost:5173/",
+  "colorSpace": "oklch",
+  "detectedDirection": "dark-to-light",
+  "sourceTheme": "dark",
+  "generatedTheme": "light",
+  "detection": {
+    "direction": "dark",
+    "confidence": 0.8923639439821652,
+    "averageLightness": 0.28229081680535045
+  },
+  "source": {
+    "background.page": {
+      "value": "#0d1117",
+      "oklch": [
+        0.17628498039731322,
+        0.014020735704995567,
+        258.3571751736731
+      ],
+      "usage": 4
+    },
+    "background.surface": {
+      "value": "#11161e",
+      "oklch": [
+        0.19889845276272938,
+        0.01791851203087671,
+        259.7120366072501
+      ],
+      "usage": 1
+    },
+    "background.elevated": {
+      "value": "#151a23",
+      "oklch": [
+        0.21695317219837706,
+        0.019341175546303536,
+        262.07805074869054
+      ],
+      "usage": 1
+    },
+    "text.primary": {
+      "value": "#ffffff",
+      "oklch": [
+        0.9999999934735462,
+        3.727399553519285e-8,
+        89.87556309590244
+      ],
+      "usage": 10
+    },
+    "text.secondary": {
+      "value": "#e6edf3",
+      "oklch": [
+        0.9425392001783468,
+        0.011050121611220412,
+        243.65655962201873
+      ],
+      "usage": 4
+    },
+    "text.tertiary": {
+      "value": "#e5e7eb",
+      "oklch": [
+        0.9275823037698044,
+        0.005813507959892629,
+        264.5312912046379
+      ],
+      "usage": 2
+    },
+    "border.default": {
+      "value": "#303946",
+      "oklch": [
+        0.34174616936688185,
+        0.025946768608013003,
+        257.5252340965985
+      ],
+      "usage": 12
+    },
+    "border.subtle": {
+      "value": "#252d38",
+      "oklch": [
+        0.2943613300986048,
+        0.023040198726420217,
+        256.4133689920297
+      ],
+      "usage": 4
+    },
+    "brand.secondary": {
+      "value": "#a5b4fc",
+      "oklch": [
+        0.7852983844099966,
+        0.10413497740821184,
+        274.7134299717344
+      ],
+      "usage": 1
+    },
+    "accent.focus": {
+      "value": "#a5b4fc",
+      "oklch": [
+        0.7852983844099966,
+        0.10413497740821184,
+        274.7134299717344
+      ],
+      "usage": 2
+    },
+    "status.success": {
+      "value": "#4ade80",
+      "oklch": [
+        0.8003487736930357,
+        0.18206038503896071,
+        151.7110310000713
+      ],
+      "usage": 1
+    },
+    "brand.primary": {
+      "value": "#a5b4fc",
+      "oklch": [
+        0.7852983844099966,
+        0.10413497740821184,
+        274.7134299717344
+      ],
+      "usage": 4
+    },
+    "shadow.default": {
+      "value": "#000000",
+      "oklch": [
+        0,
+        0,
+        0
+      ],
+      "usage": 1
+    }
+  },
+  "cssVariables": {
+    "--bg-primary": "#161b22",
+    "--navbar": "#0d1117",
+    "--gpr-highlight-color": "#007aeb",
+    "--gpr-hover-bg-color": "#363636f6",
+    "--gpr-focus-bg-color": "#474747",
+    "--gpr-text-color": "silver",
+    "--gpr-search-input-bg-color": "#3b3b3b",
+    "--gpr-picker-border-color": "#2b2b2b",
+    "--gpr-bg-color": "#222",
+    "--gpr-horizontal-padding": "10px",
+    "--gpr-picker-border-radius": "8px",
+    "--gpr-header-padding": "15px var(--gpr-horizontal-padding)",
+    "--gpr-search-input-bg-color-active": "var(--gpr-dark)",
+    "--gpr-search-input-padding": "0 32px",
+    "--gpr-search-input-border-radius": "8px",
+    "--gpr-search-input-height": "40px",
+    "--gpr-search-input-text-color": "var(--gpr-text-color)",
+    "--gpr-search-input-placeholder-color": "var(--gpr-text-color)",
+    "--gpr-search-bar-inner-padding": "var(--gpr-horizontal-padding)",
+    "--gpr-search-border-color-active": "var(--gpr-highlight-color)",
+    "--gpr-search-border-color-inactive": "var(--gpr-search-input-bg-color)",
+    "--gpr-body-padding": "var(--gpr-header-padding) 0px",
+    "--gpr-category-list-padding": "var(--gpr-horizontal-padding)",
+    "--gpr-category-border-radius": "4px",
+    "--gpr-category-background-opacity": "40%",
+    "--gpr-category-font-color": "#e7e7e7",
+    "--gpr-category-font-size": "16px",
+    "--gpr-category-font-weight": "600",
+    "--gpr-category-shadow-opacity": "60%",
+    "--gpr-category-shadow-opacity-hover": "65%",
+    "--gpr-category-border-color-hover": "var(--gpr-highlight-color)",
+    "--gpr-placeholder-color": "var(--gpr-search-input-bg-color)",
+    "--gpr-footer-padding": "12px var(--gpr-horizontal-padding)",
+    "--gpr-footer-logo-height": "12px",
+    "--gpr-dark": "#000",
+    "--background": "oklch(0.145 0 0)",
+    "--foreground": "oklch(0.985 0 0)",
+    "--card": "oklch(0.205 0 0)",
+    "--card-foreground": "oklch(0.985 0 0)",
+    "--popover": "oklch(0.205 0 0)",
+    "--popover-foreground": "oklch(0.985 0 0)",
+    "--primary": "oklch(0.922 0 0)",
+    "--primary-foreground": "oklch(0.205 0 0)",
+    "--secondary": "oklch(0.269 0 0)",
+    "--secondary-foreground": "oklch(0.985 0 0)",
+    "--muted": "oklch(0.269 0 0)",
+    "--muted-foreground": "oklch(0.708 0 0)",
+    "--accent": "oklch(0.269 0 0)",
+    "--accent-foreground": "oklch(0.985 0 0)",
+    "--destructive": "oklch(0.704 0.191 22.216)",
+    "--border": "oklch(1 0 0 / 10%)",
+    "--input": "oklch(1 0 0 / 15%)",
+    "--ring": "oklch(0.556 0 0)",
+    "--chart-1": "oklch(0.87 0 0)",
+    "--chart-2": "oklch(0.556 0 0)",
+    "--chart-3": "oklch(0.439 0 0)",
+    "--chart-4": "oklch(0.371 0 0)",
+    "--chart-5": "oklch(0.269 0 0)",
+    "--radius": "0.625rem",
+    "--sidebar": "oklch(0.205 0 0)",
+    "--sidebar-foreground": "oklch(0.985 0 0)",
+    "--sidebar-primary": "oklch(0.488 0.243 264.376)",
+    "--sidebar-primary-foreground": "oklch(0.985 0 0)",
+    "--sidebar-accent": "oklch(0.269 0 0)",
+    "--sidebar-accent-foreground": "oklch(0.985 0 0)",
+    "--sidebar-border": "oklch(1 0 0 / 10%)",
+    "--sidebar-ring": "oklch(0.556 0 0)"
+  },
+  "tailwindClasses": [
+    "text-gray-400",
+    "text-center"
+  ],
+  "graph": {
+    "edges": [
+      {
+        "from": "background.page",
+        "to": "background.surface",
+        "relation": "contains",
+        "contrast": 1.04
+      },
+      {
+        "from": "background.page",
+        "to": "background.elevated",
+        "relation": "contains",
+        "contrast": 1.08
+      },
+      {
+        "from": "background.page",
+        "to": "text.primary",
+        "relation": "text-on-bg",
+        "contrast": 18.92
+      },
+      {
+        "from": "background.surface",
+        "to": "text.primary",
+        "relation": "text-on-bg",
+        "contrast": 18.14
+      },
+      {
+        "from": "background.page",
+        "to": "text.secondary",
+        "relation": "text-on-bg",
+        "contrast": 16.02
+      },
+      {
+        "from": "background.surface",
+        "to": "text.secondary",
+        "relation": "text-on-bg",
+        "contrast": 15.36
+      },
+      {
+        "from": "background.page",
+        "to": "text.tertiary",
+        "relation": "text-on-bg",
+        "contrast": 15.29
+      },
+      {
+        "from": "background.surface",
+        "to": "text.tertiary",
+        "relation": "text-on-bg",
+        "contrast": 14.66
+      },
+      {
+        "from": "background.page",
+        "to": "border.default",
+        "relation": "border-on-bg",
+        "contrast": 1.62
+      },
+      {
+        "from": "background.surface",
+        "to": "border.default",
+        "relation": "border-on-bg",
+        "contrast": 1.55
+      },
+      {
+        "from": "background.page",
+        "to": "border.subtle",
+        "relation": "border-on-bg",
+        "contrast": 1.36
+      },
+      {
+        "from": "background.surface",
+        "to": "border.subtle",
+        "relation": "border-on-bg",
+        "contrast": 1.31
+      },
+      {
+        "from": "background.page",
+        "to": "brand.secondary",
+        "relation": "accent-on-bg",
+        "contrast": 9.49
+      },
+      {
+        "from": "background.surface",
+        "to": "brand.secondary",
+        "relation": "accent-on-bg",
+        "contrast": 9.1
+      },
+      {
+        "from": "background.page",
+        "to": "accent.focus",
+        "relation": "accent-on-bg",
+        "contrast": 9.49
+      },
+      {
+        "from": "background.surface",
+        "to": "accent.focus",
+        "relation": "accent-on-bg",
+        "contrast": 9.1
+      },
+      {
+        "from": "background.page",
+        "to": "status.success",
+        "relation": "accent-on-bg",
+        "contrast": 10.86
+      },
+      {
+        "from": "background.surface",
+        "to": "status.success",
+        "relation": "accent-on-bg",
+        "contrast": 10.41
+      },
+      {
+        "from": "background.page",
+        "to": "brand.primary",
+        "relation": "accent-on-bg",
+        "contrast": 9.49
+      },
+      {
+        "from": "background.surface",
+        "to": "brand.primary",
+        "relation": "accent-on-bg",
+        "contrast": 9.1
+      },
+      {
+        "from": "background.page",
+        "to": "shadow.default",
+        "relation": "accent-on-bg",
+        "contrast": 1.11
+      },
+      {
+        "from": "background.surface",
+        "to": "shadow.default",
+        "relation": "accent-on-bg",
+        "contrast": 1.16
+      }
+    ]
+  }
+}

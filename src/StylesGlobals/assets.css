@@ -1,10 +1,11 @@
+
 body {
     width: 100%;
     min-height: 100vh;
-    color: white;
+    color: var(--text-primary);
     padding-top: 15px;
     background: var(--bg-primary);
-
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .grecaptcha-badge {
@@ -12,7 +13,19 @@ body {
 }
 
 main {
-    padding-top: calc(50px);
+    padding-top: 50px;
+}
+
+.btn-block {
+    color: #71717a;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.btn-block:hover {
+    color: #ef4444;
+    opacity: 1;
 }
 
 .--bg-primary {
@@ -27,21 +40,21 @@ button,
 a {
     cursor: pointer;
 }
+
 .active {
     cursor: pointer;
-    width:100%;
+    width: 100%;
     padding: 10px;
     transition: background-color 0.2s ease-in;
     border-radius: 10px;
 }
+
 .active:active {
-    background-color: rgba(255, 255, 255, 0.226);
+    background-color: var(--hover-bg);
 }
 
-
-@media (hover:hover) {
+@media (hover: hover) {
     .active:hover {
-        background-color: rgba(255, 255, 255, 0.226);
-
+        background-color: var(--hover-bg);
     }
 }

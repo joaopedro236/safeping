@@ -170,7 +170,7 @@ export default function Message({ userInfo, selectedUser }: Props) {
         <div className="dark flex h-full min-h-screen w-full justify-center overflow-hidden bg-[#0b0b0b] text-white">
             <div className="flex h-full w-full max-w-[1100px] min-h-0 flex-col">
 
-                <header className="flex h-[72px] shrink-0 items-center border-b border-[#222] px-8">
+                <header className="flex h-[72px] shrink-0 w-full items-center justify-between border-b border-[#222] px-8">
                     <div className="flex items-center gap-3">
 
                         <Avatar size="lg">
@@ -196,8 +196,24 @@ export default function Message({ userInfo, selectedUser }: Props) {
                                 </p>
                             )}
                         </div>
-
                     </div>
+                    <button type="button" className="btn-block">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            className="w-6 h-6"
+                        >
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M5.64 5.64l12.72 12.72" />
+                        </svg>
+                    </button>
+
+
                 </header>
 
                 <main className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-32! px-6 py-8 sm:px-10">
@@ -244,8 +260,11 @@ export default function Message({ userInfo, selectedUser }: Props) {
 
                                             <Bubble
                                                 align={isMine ? "end" : "start"}
-                                                variant="muted"
-                                                className="max-w-full"
+                                                variant="default"
+                                                className={`max-w-full border-0! ${isMine
+                                                        ? "bg-[#3a3a3a]! text-white!"
+                                                        : "bg-[#222222]! text-white!"
+                                                    }`}
                                             >
                                                 <BubbleContent
                                                     tabIndex={0}
@@ -255,7 +274,7 @@ export default function Message({ userInfo, selectedUser }: Props) {
                                                     onTouchStart={() => { timer.current = setTimeout(() => setStartOptions(item.id), 500) }}
                                                     onTouchEnd={() => timer.current && clearTimeout(timer.current)}
                                                     onBlur={() => setStartOptions(null)}
-                                                    className="select-none outline-none"
+                                                    className="select-none !outline-none !ring-0 !border-0 focus:!outline-none focus:!ring-0 focus:!border-0"
                                                 >
 
                                                     {item.text && (
@@ -405,7 +424,6 @@ export default function Message({ userInfo, selectedUser }: Props) {
                                 </button>
                             </div>
                         )}
-
                         <button
                             type="button"
                             onClick={() => setShowOptions(prev => !prev)}
@@ -413,13 +431,13 @@ export default function Message({ userInfo, selectedUser }: Props) {
                         >
                             <svg
                                 viewBox="0 0 24 24"
-                                width="20"
-                                height="20"
-                                fill="#8696a0"
+                                className="size-5 fill-[#8696a0]"
+                                aria-hidden="true"
                             >
-                                <path d="M9.153 11.603c.795 0 1.439-.879 1.439-1.962s-.644-1.962-1.439-1.962-1.439.879-1.439 1.962 1.439 1.962 1.439 1.962zm-3.204 1.362c-.026-.307-.131 5.218 6.063 5.551 6.066-.25 6.066-5.551 6.066-5.551-6.078 1.416-12.129 0-12.129 0zm11.363 1.108s-.669 1.959-5.051 1.959c-3.505 0-5.388-1.164-5.607-1.959 0 0 5.912 1.055 10.658 0zm-4.712-11.954c-5.273 0-9.381-3.886-9.381-9.159s3.942-9.548 9.215-9.548 9.548 4.275 9.548 9.548c-.001 5.272-4.109 9.159-9.382 9.159z" />
+                                <path d="M9.153 11.603c.795 0 1.439-.879 1.439-1.962s-.644-1.962-1.439-1.962-1.439.879-1.439 1.962 1.439 1.962 1.439 1.962zm-3.204 1.362c-.026-.307-.131 5.218 6.063 5.551 6.066-.25 6.066-5.551 6.066-5.551-6.078 1.416-12.129 0-12.129 0zm11.363 1.108s-.669 1.959-5.051 1.959c-3.505 0-5.388-1.164-5.607-1.959 0 0 5.912 1.055 10.658 0zM11.804 1.011C5.609 1.011.978 6.033.978 12.228s4.826 10.761 11.021 10.761S23.02 18.423 23.02 12.228c.001-6.195-5.021-11.217-11.216-11.217zM12 21.354c-5.273 0-9.381-3.886-9.381-9.159s3.942-9.548 9.215-9.548 9.548 4.275 9.548 9.548c-.001 5.272-4.109 9.159-9.382 9.159zm3.108-9.751c.795 0 1.439-.879 1.439-1.962s-.644-1.962-1.439-1.962-1.439.879-1.439 1.962 1.439 1.962 1.439 1.962z" />
                             </svg>
                         </button>
+
 
                         <input
                             type="text"

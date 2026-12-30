@@ -3,11 +3,10 @@
     width: 100%;
     min-height: 100vh;
     padding: 24px;
-
     flex-direction: column;
     align-items: center;
     gap: 28px;
-    color: #f1f5f9;
+    color: var(--foreground);
 }
 
 .Home header {
@@ -19,21 +18,21 @@
     width: 100%;
     height: 50px;
     padding: 0 18px;
-    background: #191d27;
-    border: 1px solid #292e3b;
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 14px;
-    color: #fff;
+    color: var(--foreground);
     font-size: 14px;
     outline: none;
     transition: .25s ease;
 }
 
 .Home .search::placeholder {
-    color: #858b9b;
+    color: var(--muted-foreground);
 }
 
 .Home .search:focus {
-    border-color: #6366f1;
+    border-color: var(--ring);
     box-shadow: 0 0 0 3px rgba(99, 102, 241, .12);
 }
 
@@ -60,7 +59,7 @@
 }
 
 .Home > div > div:hover {
-    background: rgba(99, 102, 241, .07);
+    background: var(--accent);
     transform: translateX(4px);
 }
 
@@ -70,23 +69,24 @@
     min-width: 44px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid rgba(148, 163, 184, .12);
+    border: 2px solid var(--border);
     transition: .25s ease;
 }
 
 .Home > div > div:hover img {
-    border-color: #6366f1;
+    border-color: var(--ring);
     transform: scale(1.05);
 }
 
 .Home h1 {
     margin: 0;
-    color: #e2e8f0;
+    color: var(--foreground);
     font-size: 15px;
     font-weight: 600;
     letter-spacing: .1px;
     transition: .2s ease;
 }
+
 .Home p {
     width: 100%;
     padding: 40px 16px;
@@ -94,14 +94,13 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: #777e8b;
+    color: var(--muted-foreground);
     font-size: 14px;
     font-weight: 400;
-    opacity: 0.65;
 }
 
 .Home > div > div:hover h1 {
-    color: #a5b4fc;
+    color: var(--primary);
 }
 
 @media (max-width: 768px) {

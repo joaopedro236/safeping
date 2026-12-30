@@ -1,0 +1,39 @@
+{
+  "url": "http://localhost:3000",
+  "routes": [
+    "/"
+  ],
+  "direction": "auto",
+  "preset": "neutral",
+  "format": "css-variables",
+  "output": "nightfall-generated.css",
+  "colorSpace": "oklch",
+  "contrast": {
+    "target": "AA",
+    "minRatio": 4.5,
+    "autoFix": true
+  },
+  "brand": {
+    "preserve": [],
+    "maxSaturationShift": 0.15,
+    "maxLightnessShift": 0.2
+  },
+  "shadows": {
+    "strategy": "darken",
+    "opacity": 0.5
+  },
+  "tailwind": {
+    "detectClasses": true,
+    "configPath": "tailwind.config.js"
+  },
+  "ignore": {
+    "selectors": [
+      ".no-dark",
+      "[data-no-nightfall]"
+    ],
+    "colors": [
+      "transparent",
+      "currentColor"
+    ]
+  }
+}
