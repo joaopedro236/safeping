@@ -1,92 +1,79 @@
 import './navbar.css'
 import TechText from '../../components/TechText.jsx'
-import { useState } from 'react'
-import { type Dispatch, type SetStateAction } from 'react';
+import { type Dispatch, type SetStateAction } from 'react'
 
-interface interfaceMenu {
+interface NavbarProps {
+    section: string
     setSection: Dispatch<SetStateAction<string>>
 }
-export default function Navbar({ setSection }: interfaceMenu) {
-    const [openMenu, setOpenMenu] = useState(false)
+
+export default function Navbar({ section, setSection }: NavbarProps) {
+    const activeSection =
+        section === 'searchProfile' || section === 'chat'
+            ? 'searchProfile'
+            : 'home'
+
     return (
-        <>
-            <nav className="Navbar w-full absolute top-0 left-0 h-[63px]   z-[99] flex items-center justify-between px-3!">
-                <div className="w-[200px] h-[40px] flex items-center    ">
-                    <TechText
-        text="SafePing"
-        fontWeight={600}
-        fontSize={17}
+        <nav
+            className="Navbar w-full absolute top-0 left-0 h-[63px] z-[99] flex items-center justify-between px-3!"
+            aria-label="Navegação principal"
+        >
+            <div className="navbar-brand flex items-center">
+                <TechText
+                    text="SafePing"
+                    fontWeight={600}
+                    fontSize={17}
+                    color="#ffffff"
+                    accentColor="#ffffff"
+                    align="left"
+                    style={{ width: '100%', height: '40px' }}
+                />
+            </div>
 
-        color="#ffffff"
-        accentColor="#ffffff"
-        align="left"
-        style={{ width: '100%', height: '40px' }}
-    />
-
-                </div>
-                <svg xmlns="http://w3.org" width="24" role='button' className={`cursor-pointer openMenu     ${openMenu ? 'animation' : ''}`} onClick={() => setOpenMenu(prev => !prev)} height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="4" x2="20" y1="9" y2="9" />
-                    <line x1="10" x2="20" y1="15" y2="15" />
-                </svg>
-
-
-            </nav>
-            <aside
-                className={`Menu fixed right-0 top-0 flex-col h-screen z-[90] items-center justify-center ${openMenu ? 'flex' : 'hidden!'
-                    }`}
-            >
-
-                <button className="menu-item" onClick={() => {
-                    setSection('home')
-                    setOpenMenu(false)
-                }}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m3 10 9-7 9 7" />
-                        <path d="M5 9v12h14V9" />
-                        <path d="M9 21v-7h6v7" />
+            <div className="nav-links">
+                <button
+                    type="button"
+                    className={`nav-link ${activeSection === 'home' ? 'is-current' : ''}`}
+                    aria-current={activeSection === 'home' ? 'page' : undefined}
+                    onClick={() => setSection('home')}
+                    title="Ir para conversas"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z" />
                     </svg>
-                    <span>Home</span>
+                    <span>Conversas</span>
                 </button>
 
-                <button className="menu-item"
-                    onClick={() => {
-                        setSection('searchProfile')
-                        setOpenMenu(false)
-                    }}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="9" cy="8" r="4" />
-                        <path d="M3 21v-2a6 6 0 0 1 12 0v2" />
-                        <path d="M19 8v6" />
-                        <path d="M16 11h6" />
+                <button
+                    type="button"
+                    className={`nav-link ${activeSection === 'searchProfile' ? 'is-current' : ''}`}
+                    aria-current={activeSection === 'searchProfile' ? 'page' : undefined}
+                    onClick={() => setSection('searchProfile')}
+                    title="Buscar perfis"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="10.5" cy="10.5" r="6.5" />
+                        <path d="m16 16 4.5 4.5" />
                     </svg>
-                    <span>Adicionar perfil</span>
+                    <span>Buscar</span>
                 </button>
-
-                <button className="menu-item" onClick={() => {
-                    setSection('profile')
-                    setOpenMenu(false)
-                }}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 21a8 8 0 0 1 16 0" />
-                    </svg>
-                    <span>Perfil</span>
-                </button>
-
-                <button className="menu-item" onClick={() => {
-                    setSection('community')
-                    setOpenMenu(false)
-                }}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="9" cy="8" r="3" />
-                        <circle cx="17" cy="9" r="2.5" />
-                        <path d="M3 20a6 6 0 0 1 12 0" />
-                        <path d="M16 15a5 5 0 0 1 5 5" />
-                    </svg>
-                    <span>Comunidade</span>
-                </button>
-
-            </aside >
-        </>
+            </div>
+        </nav>
     )
 }

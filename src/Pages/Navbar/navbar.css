@@ -1,71 +1,82 @@
-.Navbar,
-.Menu {
+.Navbar {
     background: #0d1117;
     color: #fff;
-}
-
-.Menu {
-    width: 100%;
-    max-width: 400px;
-    border-left: 1px solid #292e3b;
-    pointer-events: auto;
-}
-
-.Navbar {
     border-bottom: 1px solid #292e3b;
 }
 
-.menu-item {
+.navbar-brand {
+    width: 160px;
+    height: 40px;
+    flex: 0 1 160px;
+    min-width: 82px;
+}
+
+.nav-links {
     display: flex;
     align-items: center;
-    gap: 14px;
-    width: 100%;
-    padding: 14px 18px;
-    color: #fff;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    border-radius: 12px;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 13px;
+    color: #aeb7c4;
     background: transparent;
-    border: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
     cursor: pointer;
-    text-align: left;
-    transition: all 0.25s ease;
-    position: relative;
-    z-index: 100;
-    pointer-events: auto;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.menu-item svg {
-    width: 21px;
-    height: 21px;
+.nav-link svg {
+    width: 19px;
+    height: 19px;
     flex-shrink: 0;
-    transition: transform 0.25s ease, color 0.25s ease;
 }
 
-.menu-item:hover {
+.nav-link:hover {
     color: #fff;
-    background: #252b36;
-    transform: translateX(4px);
+    background: #1b2430;
 }
 
-.menu-item:hover svg {
+.nav-link.is-current {
     color: #fff;
-    transform: scale(1.1);
+    background: #1b2430;
+    border-color: #364152;
 }
 
-.menu-item:active {
-    transform: scale(0.98);
+.nav-link:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 2px;
 }
 
-.openMenu {
-    transition: transform 0.2s ease;
-}
+@media (max-width: 480px) {
+    .navbar-brand {
+        width: 96px;
+        flex-basis: 96px;
+    }
 
-.openMenu.animation {
-    transform: rotateY(180deg);
-}
+    .nav-links {
+        gap: 4px;
+    }
 
-.Menu button {
-    cursor: pointer;
+    .nav-link {
+        min-height: 38px;
+        gap: 6px;
+        padding: 0 9px;
+        font-size: 13px;
+    }
+
+    .nav-link svg {
+        width: 18px;
+        height: 18px;
+    }
 }
