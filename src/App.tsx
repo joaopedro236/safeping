@@ -91,7 +91,7 @@ function App() {
           />
         )}
 
-        <Navbar setSection={setSection} />
+        <Navbar section={section} setSection={setSection} />
 
         <Home
           section={section}
