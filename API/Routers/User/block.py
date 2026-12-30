@@ -17,16 +17,16 @@ def block(data: blockSchema, request: Request):
         conn, cursor = connect_database()
         cursor.execute(
             """
-    UPDATE public.users AS u
-    SET blocked = array_append(COALESCE(u.blocked, '{}'), target.id)
-    FROM public.users AS target
-    WHERE u.session_token = %s
-    AND target.id = %s
-    AND target.name = %s
-    AND u.id != target.id
-    AND NOT (target.id = ANY(COALESCE(u.blocked, '{}')))
-    RETURNING u.id
-""",
+            UPDATE public.users AS u
+            SET blocked = COALESCE(u.blocked, '{}') || ARRAY[target.id]
+            FROM public.users AS target
+            WHERE u.session_token = %s
+            AND target.id = %s
+            AND target.name = %s
+            AND u.id != target.id
+            AND NOT (target.id = ANY(COALESCE(u.blocked, '{}')))
+            RETURNING u.id
+            """,
             (session_token, data.id, data.name),
         )
         result = cursor.fetchone()
