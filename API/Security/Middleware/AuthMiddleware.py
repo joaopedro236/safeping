@@ -15,6 +15,7 @@ PUBLIC_ROUTES = {
     ("GET", "/openapi.json"),
     ("GET", "/docs/oauth2-redirect"),
     ("GET", "/favicon.ico"),
+    ('POST', '/login')
 }
 
 
