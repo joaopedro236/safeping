@@ -96,7 +96,7 @@ class WSAuthMiddleware:
         await self.app(scope, receive, send)
 
 
-app.add_middleware(GZipMiddleware, minimum_size=1000)
+app.add_middleware(GZipMiddleware, minimum_size=5000)
 app.add_middleware(WSAuthMiddleware)
 
 app.middleware("http")(AuthMiddleware)
