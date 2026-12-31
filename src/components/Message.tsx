@@ -5,7 +5,7 @@ import { Send } from "lucide-react"
 import EmojiPicker, { type EmojiClickData, Theme as EmojiTheme } from "emoji-picker-react"
 import { GifPicker } from "gif-picker-react"
 import { Klipy } from "gif-picker-react/providers/klipy"
-import { type Dispatch, type SetStateAction } from 'React'
+import { type Dispatch, type SetStateAction } from 'react'
 import {
     Avatar,
     AvatarImage,
