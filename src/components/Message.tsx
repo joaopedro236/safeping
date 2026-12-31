@@ -203,8 +203,8 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
 
                         <button type="button" className={`btn-block ${loading ? 'loading' : ''}`} onClick={async() => {
                             const isBlocked = await blockRequisition({
-                                id: Number(userInfo.id), 
-                                name: userInfo.name,
+                                id: Number(selectedUser.id), 
+                                name: selectedUser.name,
                                 setErrorMessage,
                                 setLoading,
                             });
