@@ -26,17 +26,16 @@ def block(data: blockSchema, request: Request):
             FROM public.users AS target
             WHERE u.session_token = %s
             AND target.id = %s
-            AND target.name = %s
             AND u.id != target.id
             RETURNING u.id
             """,
-            (session_token, data.id, data.name),
+            (session_token, data.id),
         )
 
         result = cursor.fetchone()
 
         if not result:
-            return {"Status": False, "Error": "User not found, invalid session, or already blocked"}
+            return {"Status": False, "Error": "User not found or cannot block yourself"}
 
         conn.commit()
 
