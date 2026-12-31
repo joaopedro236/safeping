@@ -58,7 +58,7 @@ function App() {
 
       <Alert message={errorMessage} setMessage={setErrorMessage} />
 
-      <section className={`${checkUser ? 'hidden' : 'flex'}`}>
+      <section className={`${checkUser ? 'hidden' : 'flex'} pt-0!`}>
         <Register
           setCheckUser={setCheckUser}
           setErrorMessage={setErrorMessage}
@@ -93,7 +93,7 @@ function App() {
           />
         )}
 
-        <Navbar section={section} setSection={setSection} />
+        <Navbar section={section} setSection={setSection} userInfo={userInfo}/>
 
         <Home
           section={section}

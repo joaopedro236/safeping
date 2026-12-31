@@ -13,13 +13,15 @@ interface CreateAccountProps {
   setLoading: Dispatch<SetStateAction<boolean>>;
   setErrorMessage: Dispatch<SetStateAction<string>>;
   setCheckUser: Dispatch<SetStateAction<boolean>>;
+  skipCheckUser?: boolean;
 }
 
 export default async function createAccountRequisition({
   data,
   setLoading,
   setErrorMessage,
-  setCheckUser
+  setCheckUser,
+  skipCheckUser = false
 }: CreateAccountProps) {
   try {
     setLoading(true);
@@ -45,7 +47,7 @@ export default async function createAccountRequisition({
     }
 
     if (responseData?.Status) {
-      setCheckUser(true)
+      if (!skipCheckUser) setCheckUser(true);
       return true;
     }
 

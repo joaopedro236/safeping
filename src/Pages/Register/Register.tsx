@@ -5,6 +5,9 @@ import './Register.css'
 import createAccountRequisition from "../../Requisitions/createAccount";
 import { useState, useEffect, useRef, type Dispatch, type SetStateAction, type FormEvent } from 'react';
 import createAccountGoogleRequisition from "../../Requisitions/createAccountGoogle";
+import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
+import { auth } from "../../Services/firebase";
+
 declare global {
     interface Window {
         onRecaptchaScriptLoad?: () => void;
@@ -36,6 +39,9 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
     const [password, setPassword] = useState("");
 
     const [loading, setLoading] = useState(false);
+    const [waitingVerification, setWaitingVerification] = useState(false);
+    const [pendingData, setPendingData] = useState<any>(null);
+
     const passwordStrength = zxcvbn(password).score;
     const strengthLabels = [
         "Muito fraca",
@@ -138,30 +144,32 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
         }
     }; const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-
-        if (passwordStrength < 3) return;
-        if (!recaptchaToken) {
-            setErrorMessage('Por favor, marque a caixa "Não sou um robô".');
-            return;
-        }
+        if (passwordStrength < 3 || !recaptchaToken) return;
 
         const formValues = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+        setLoading(true);
 
-        await createAccountRequisition({
-            data: {
-                name: formValues.name,
-                email: formValues.email,
-                password: formValues.password,
-                recaptcha_token: recaptchaToken
-            },
-            setLoading,
-            setErrorMessage,
-            setCheckUser,
-        });
-        window.grecaptcha?.reset(recaptchaWidget.current ?? undefined);
-        setRecaptchaToken(null);
-
+        try {
+            const { user } = await createUserWithEmailAndPassword(auth, formValues.email, formValues.password);
+            await sendEmailVerification(user);
+            setPendingData({ ...formValues, recaptcha_token: recaptchaToken });
+        } catch {
+            setErrorMessage("E-mail inválido ou já em uso.");
+        } finally {
+            setLoading(false);
+        }
     };
+
+    const handleConfirm = async () => {
+        await auth.currentUser?.reload();
+        if (auth.currentUser?.emailVerified) {
+            await createAccountRequisition({ data: pendingData, setLoading, setErrorMessage, setCheckUser });
+        } else {
+            setErrorMessage("Confirme o link no e-mail primeiro.");
+        }
+    };
+
+
 
     useEffect(() => {
         const renderCaptcha = () => {
@@ -172,7 +180,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
             window.grecaptcha.render(el, {
                 sitekey: import.meta.env.VITE_RECAPTCHA_SITE_KEY,
                 theme: "dark",
-                size:  "normal",
+                size: "normal",
                 callback: (token: string) => {
                     setRecaptchaToken(token);
                     setErrorMessage("");
@@ -215,122 +223,130 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
                         opacity={0.65}
                     />
                 </div>
-                <form onSubmit={handleSubmit}>
-                    <header className="form-header">
-                        <h1>Crie sua conta</h1>
-                        <p>Preencha os campos abaixo para começar.</p>
-                    </header>
-                    <input type="text" name="name" id="name" placeholder='Coloque seu nome' />
-                    <input type="email" name="email" id="email" placeholder='Coloque seu email' />
-                    <input type="password" name="password" onChange={(e) => setPassword(e.target.value)} value={password} id="password" placeholder='Coloque Sua Senha' />
-                    {password && (
-                        <div className="w-full text-left flex flex-col gap-2">
-                            <div className="flex gap-1 mt-2">
-                                {[0, 1, 2, 3].map((level) => (
-                                    <div
-                                        key={level}
-                                        className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${level < passwordStrength
-                                            ? [
-                                                "bg-red-400",
-                                                "bg-red-600",
-                                                "bg-red-700",
-                                                "bg-green-500",
-                                            ][passwordStrength - 1]
-                                            : "bg-gray-300"
-                                            }`}
-                                    />
-                                ))}
-                            </div>
+                {pendingData ? (
+                    <button type="button" onClick={handleConfirm}>Já confirmei meu e-mail</button>
 
-                            <p className="text-xs mt-1">
-                                Força da senha: {strengthLabels[passwordStrength]}
-                            </p>
-                        </div>
-                    )}
+                ) : (
+                    <form onSubmit={handleSubmit}>
+                        <header className="form-header">
+                            <h1>Crie sua conta</h1>
+                            <p>Preencha os campos abaixo para começar.</p>
+                        </header >
+                        <input type="text" name="name" id="name" placeholder='Coloque seu nome' />
+                        <input type="email" name="email" id="email" placeholder='Coloque seu email' />
+                        <input type="password" name="password" onChange={(e) => setPassword(e.target.value)} value={password} id="password" placeholder='Coloque Sua Senha' />
+                        {
+                            password && (
+                                <div className="w-full text-left flex flex-col gap-2">
+                                    <div className="flex gap-1 mt-2">
+                                        {[0, 1, 2, 3].map((level) => (
+                                            <div
+                                                key={level}
+                                                className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${level < passwordStrength
+                                                    ? [
+                                                        "bg-red-400",
+                                                        "bg-red-600",
+                                                        "bg-red-700",
+                                                        "bg-green-500",
+                                                    ][passwordStrength - 1]
+                                                    : "bg-gray-300"
+                                                    }`}
+                                            />
+                                        ))}
+                                    </div>
 
-                    <div className="recaptcha-wrapper">
-                        <button
-                            type="button"
-                            className="recaptcha-check"
-                            onClick={handleRecaptcha}
-                            disabled={
-                                !recaptchaReady ||
-                                recaptchaLoading ||
-                                !!recaptchaToken
-                            }
-                        >
-                            <span
-                                className={`recaptcha-checkbox ${recaptchaToken ? "verified" : ""
-                                    }`}
+                                    <p className="text-xs mt-1">
+                                        Força da senha: {strengthLabels[passwordStrength]}
+                                    </p>
+                                </div>
+                            )
+                        }
+
+                        <div className="recaptcha-wrapper">
+                            <button
+                                type="button"
+                                className="recaptcha-check"
+                                onClick={handleRecaptcha}
+                                disabled={
+                                    !recaptchaReady ||
+                                    recaptchaLoading ||
+                                    !!recaptchaToken
+                                }
                             >
-                                {recaptchaLoading ? (
-                                    <span className="recaptcha-spinner" />
-                                ) : recaptchaToken ? (
-                                    "✓"
-                                ) : null}
-                            </span>
+                                <span
+                                    className={`recaptcha-checkbox ${recaptchaToken ? "verified" : ""
+                                        }`}
+                                >
+                                    {recaptchaLoading ? (
+                                        <span className="recaptcha-spinner" />
+                                    ) : recaptchaToken ? (
+                                        "✓"
+                                    ) : null}
+                                </span>
 
-                            <span className="recaptcha-label">
-                                {recaptchaLoading
-                                    ? "Verificando..."
-                                    : recaptchaToken
-                                        ? "Verificado"
-                                        : "Não sou um robô"}
-                            </span>
+                                <span className="recaptcha-label">
+                                    {recaptchaLoading
+                                        ? "Verificando..."
+                                        : recaptchaToken
+                                            ? "Verificado"
+                                            : "Não sou um robô"}
+                                </span>
 
-                            <span className="recaptcha-brand">
-                                <img
-                                    src="https://www.gstatic.com/recaptcha/api2/logo_48.png"
-                                    alt="reCAPTCHA"
-                                />
-                                <small>reCAPTCHA</small>
-                            </span>
-                        </button>
+                                <span className="recaptcha-brand">
+                                    <img
+                                        src="https://www.gstatic.com/recaptcha/api2/logo_48.png"
+                                        alt="reCAPTCHA"
+                                    />
+                                    <small>reCAPTCHA</small>
+                                </span>
+                            </button>
 
-                        <div id="recaptcha-invisible" />
+                            <div id="recaptcha-invisible" />
 
 
-                    </div>
+                        </div>
 
-                    <button type="submit" disabled={loading}>{loading ? 'Carregando...' : 'Entrar'}</button>
-                    <div className="divider">
-                        <span>ou</span>
-                    </div>
-                    <div className="google-container">
+                        <button type="submit" disabled={loading}>{loading ? 'Carregando...' : 'Entrar'}</button>
+                        <div className="divider">
+                            <span>ou</span>
+                        </div>
+                        <div className="google-container">
 
-                        <GoogleButton
-                            onSuccess={(credential) => {
-                                createAccountGoogleRequisition({
-                                    data: { credential },
-                                    setLoading,
-                                    setErrorMessage,
-                                    setCheckUser,
+                            <GoogleButton
+                                onSuccess={(credential) => {
+                                    createAccountGoogleRequisition({
+                                        data: { credential },
+                                        setLoading,
+                                        setErrorMessage,
+                                        setCheckUser,
 
-                                });
-                            }}
-                        />
+                                    });
+                                }}
+                            />
 
-                    </div>
-                    <p className="recaptcha-legal">
-                        Protegido pelo reCAPTCHA. Aplicam-se a
-                        <a
-                            href="https://policies.google.com/privacy"
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            {" "}Política de Privacidade
-                        </a>
-                        {" "}e os
-                        <a
-                            href="https://policies.google.com/terms"
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            {" "}Termos de Serviço
-                        </a>
-                        {" "}do Google.
-                    </p>
-                </form>
+                        </div>
+                        <p className="recaptcha-legal">
+                            Protegido pelo reCAPTCHA. Aplicam-se a
+                            <a
+                                href="https://policies.google.com/privacy"
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                {" "}Política de Privacidade
+                            </a>
+                            {" "}e os
+                            <a
+                                href="https://policies.google.com/terms"
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                {" "}Termos de Serviço
+                            </a>
+                            {" "}do Google.
+                        </p>
+                    </form >
+                )
+                }
             </section >
         </>
     )
