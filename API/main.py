@@ -11,7 +11,7 @@ from Routers.User.block import router as block
 from fastapi.middleware.gzip import GZipMiddleware
 from Routers.Chat.Chat import router as Chat
 from Routers.Chat.conversations import router as conversations
-
+from Routers.User.login import router as login
 from Database.Database.user import database as db_user
 from Database.Conn.redis import connect_redis, close_redis
 
@@ -109,3 +109,4 @@ app.include_router(getUser)
 app.include_router(Chat)
 app.include_router(conversations)
 app.include_router(block)
+app.include_router(login)

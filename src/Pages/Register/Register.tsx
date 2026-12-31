@@ -7,7 +7,7 @@ import { useState, useEffect, useRef, type Dispatch, type SetStateAction, type F
 import createAccountGoogleRequisition from "../../Requisitions/createAccountGoogle";
 import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
 import { auth } from "../../Services/firebase";
-
+import Login from '../Login/Login.js'
 declare global {
     interface Window {
         onRecaptchaScriptLoad?: () => void;
@@ -39,7 +39,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
     const [password, setPassword] = useState("");
 
     const [loading, setLoading] = useState(false);
-    
+
     const [pendingData, setPendingData] = useState<any>(null);
 
     const passwordStrength = zxcvbn(password).score;
@@ -56,7 +56,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
     const [recaptchaLoading, setRecaptchaLoading] = useState(false);
 
     const recaptchaWidget = useRef<number | null>(null);
-
+    const [login, setLogin] = useState(false)
     useEffect(() => {
         let active = true;
 
@@ -209,9 +209,14 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
             document.head.appendChild(script);
         }
     }, []);
+    if (login) {
+        return <Login setLogin={setLogin} setErrorMessage={setErrorMessage}/>;
+    }
+
     return (
         <>
-            <section className="Register flex flex-col items-center justify-center">
+
+            <section className={`Register ${login ? 'hidden!' : 'flex'} flex-col items-center justify-center`}>
                 <div className="background">
                     <DotGrid
                         dotSize={5}
@@ -358,6 +363,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
                             />
 
                         </div>
+                        <p className='text-[12.5px] text-center' onClick={() => setLogin(true)}>Já tem uma conta? <span className='text-blue-500 cursor-pointer'>Login</span></p>
                         <p className="recaptcha-legal">
                             Protegido pelo reCAPTCHA. Aplicam-se a
                             <a
@@ -381,6 +387,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
                 )
                 }
             </section >
+
         </>
     )
 }
