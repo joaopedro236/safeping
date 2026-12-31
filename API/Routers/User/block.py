@@ -17,25 +17,49 @@ def block(data: blockSchema, request: Request):
         conn, cursor = connect_database()
         cursor.execute(
             """
-            UPDATE public.users AS u
-            SET blocked = CASE
-                WHEN target.id = ANY(COALESCE(u.blocked, '{}'))
-                THEN COALESCE(u.blocked, '{}')
-                ELSE array_append(COALESCE(u.blocked, '{}'), target.id)
-            END
-            FROM public.users AS target
-            WHERE u.session_token = %s
-            AND target.id = %s
-            AND u.id != target.id
-            RETURNING u.id
+            WITH requester AS MATERIALIZED (
+                SELECT id
+                FROM public.users
+                WHERE session_token = %s
+            ),
+            target AS MATERIALIZED (
+                SELECT id
+                FROM public.users
+                WHERE id = %s
+            ),
+            updated AS (
+                UPDATE public.users AS u
+                SET blocked = CASE
+                    WHEN t.id = ANY(COALESCE(u.blocked, '{}'))
+                    THEN COALESCE(u.blocked, '{}')
+                    ELSE array_append(COALESCE(u.blocked, '{}'), t.id)
+                END
+                FROM requester AS r
+                CROSS JOIN target AS t
+                WHERE u.id = r.id
+                AND u.id != t.id
+                RETURNING u.id
+            )
+            SELECT
+                EXISTS(SELECT 1 FROM updated),
+                CASE
+                    WHEN EXISTS(SELECT 1 FROM updated) THEN NULL
+                    WHEN NOT EXISTS(SELECT 1 FROM requester) THEN 'Invalid session'
+                    WHEN NOT EXISTS(SELECT 1 FROM target) THEN 'User not found'
+                    WHEN EXISTS(
+                        SELECT 1 FROM requester r
+                        JOIN target t ON r.id = t.id
+                    ) THEN 'Cannot block yourself'
+                    ELSE 'Block update failed'
+                END
             """,
             (session_token, data.id),
         )
 
-        result = cursor.fetchone()
+        status, error = cursor.fetchone()
 
-        if not result:
-            return {"Status": False, "Error": "User not found or cannot block yourself"}
+        if not status:
+            return {"Status": False, "Error": error}
 
         conn.commit()
 
