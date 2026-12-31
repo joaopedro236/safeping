@@ -39,7 +39,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
     const [password, setPassword] = useState("");
 
     const [loading, setLoading] = useState(false);
-    const [waitingVerification, setWaitingVerification] = useState(false);
+    
     const [pendingData, setPendingData] = useState<any>(null);
 
     const passwordStrength = zxcvbn(password).score;
@@ -224,8 +224,41 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
                     />
                 </div>
                 {pendingData ? (
-                    <button type="button" onClick={handleConfirm}>Já confirmei meu e-mail</button>
+                    <div className="verification-card">
+                        <div className="verification-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="m3 7 9 6 9-6" />
+                            </svg>
+                        </div>
 
+                        <div className="verification-header">
+                            <h1>Verifique seu e-mail</h1>
+                            <p>
+                                Enviamos um link de confirmação para seu endereço de e-mail.
+                                Acesse sua caixa de entrada e confirme sua conta para continuar.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            className="verification-button"
+                            onClick={handleConfirm}
+                        >
+                            Já confirmei meu e-mail
+                        </button>
+
+                        <span className="verification-footer">
+                            Não encontrou o e-mail? Verifique também sua caixa de spam.
+                        </span>
+                    </div>
                 ) : (
                     <form onSubmit={handleSubmit}>
                         <header className="form-header">
