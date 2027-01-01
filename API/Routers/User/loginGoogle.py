@@ -31,7 +31,7 @@ async def login_google(
                 "Error": "Token Google não informado."
             }
 
-        client_id = os.getenv("GOOGLE_CLIENT_ID")
+        client_id = os.getenv("VITE_ID_GOOGLE")
 
         if not client_id:
             return {
