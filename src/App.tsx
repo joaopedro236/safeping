@@ -9,7 +9,8 @@ import checkUserRequisition from './Requisitions/checkUser'
 import SearchProfile from './Pages/SearchProfile/SearchProfile'
 import Chat from './Pages/Chat/Chat'
 
-import { useState, useEffect } from 'react'
+import OneSignal from 'react-onesignal';
+import { useState, useEffect, useRef } from 'react'
 import getUserRequisition from './Requisitions/getUser'
 import Navbar from './Pages/Navbar/Navbar'
 import Home from './Pages/Home/Home'
@@ -24,7 +25,18 @@ function App() {
   const [errorMessage, setErrorMessage] = useState('')
   const [checkUser, setCheckUser] = useState(false)
   const [section, setSection] = useState('app')
+  const oneSignalInitialized = useRef(false);
 
+  useEffect(() => {
+    if (oneSignalInitialized.current) return;
+    oneSignalInitialized.current = true;
+
+    OneSignal.init({
+      appId: import.meta.env.VITE_ID_ONESIGNAL,
+      safari_web_id: import.meta.env.VITE_SAFARI_WEB_ID_ONESIGNAL,
+      allowLocalhostAsSecureOrigin: true,
+    });
+  }, []);
   const [userInfo, setUserInfo] = useState<User | null>(null)
 
   const [selectedUser, setSelectedUser] = useState<{
@@ -52,7 +64,11 @@ function App() {
     setSection('home')
     getUserRequisition({ setUserInfo, setErrorMessage })
   }, [checkUser])
+  useEffect(() => {
+    if (!userInfo?.id) return
 
+    OneSignal.login(`safeping_user_${userInfo.id}`)
+  }, [userInfo?.id])
   return (
     <>
 
@@ -93,7 +109,7 @@ function App() {
           />
         )}
 
-        <Navbar section={section} setSection={setSection} userInfo={userInfo}/>
+        <Navbar section={section} setSection={setSection} userInfo={userInfo} />
 
         <Home
           section={section}

@@ -2,7 +2,7 @@ import asyncio
 import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
-
+from Services.notification import notification
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from Database.Conn.redis import get_redis
@@ -28,6 +28,10 @@ async def chat(websocket: WebSocket, room_id: str, user_id: str, receiver_id: st
 
     redis = get_redis()
     channel = f"chat:{room_id}"
+    presence_key = f"online:{room_id}:{user_id}"
+    
+    await redis.set(presence_key, "1", ex=3600)
+
     pubsub = redis.pubsub()
     await pubsub.subscribe(channel)
 
@@ -130,10 +134,21 @@ async def chat(websocket: WebSocket, room_id: str, user_id: str, receiver_id: st
                 "gif": gif
             }))
 
+            
+            is_receiver_online = await redis.exists(f"online:{room_id}:{receiver_id}")
+
+            if not is_receiver_online:
+                push_text = text.strip() if text.strip() else "Enviou um GIF"
+                asyncio.create_task(
+                    asyncio.to_thread(notification, push_text, receiver_id)
+                )
+
     except WebSocketDisconnect:
         print(f"{user_id} desconectou")
 
     finally:
+        await redis.delete(presence_key)
+
         listener.cancel()
         try:
             await listener

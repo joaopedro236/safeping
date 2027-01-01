@@ -56,6 +56,9 @@ importers:
       react-google-recaptcha:
         specifier: ^3.1.0
         version: 3.1.0(react@19.3.1)
+      react-onesignal:
+        specifier: ^3.6.2
+        version: 3.6.2
       shadcn:
         specifier: ^4.24.1
         version: 4.24.1
@@ -2080,6 +2083,9 @@ packages:
 
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
+
+  react-onesignal@3.6.2:
+    resolution: {integrity: sha512-A/RIyVrqfKNx2ylJ0mVAYik7LCI3KsvAolypbLUVgkKoPizXdQLyrbcOkcU1s00tR0Td06vrVUvLlLiJ1gzCfg==}
 
   react@19.3.1:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
@@ -4276,6 +4282,8 @@ snapshots:
       react-async-script: 1.2.0(react@19.3.1)
 
   react-is@16.13.1: {}
+
+  react-onesignal@3.6.2: {}
 
   react@19.3.1: {}
 
