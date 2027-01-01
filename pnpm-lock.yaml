@@ -38,6 +38,12 @@ importers:
       gif-picker-react:
         specifier: ^2.0.0
         version: 2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      linkify-react:
+        specifier: ^4.4.0
+        version: 4.4.0(linkifyjs@4.4.0)(react@19.3.1)
+      linkifyjs:
+        specifier: ^4.4.0
+        version: 4.4.0
       lucide-react:
         specifier: ^1.92.0
         version: 1.92.0(@types/react@19.3.4)(react@19.3.1)
@@ -1812,6 +1818,15 @@ packages:
   lightningcss@1.33.0:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
+
+  linkify-react@4.4.0:
+    resolution: {integrity: sha512-7mST+yaoW15MujtQYTM7TtSEqTnnBw1TUBVO8mIgn1za0RZfEQdGDLe1avTlxP58LJ9/Bu1pFvbGyDJMz8QX2A==}
+    peerDependencies:
+      linkifyjs: 4.4.0
+      react: '>= 15.0.0'
+
+  linkifyjs@4.4.0:
+    resolution: {integrity: sha512-InTexvtbai+2c+dEVGcc6O6P2DMVIiwD9a/i4zFroazOIYLOS6FSVmAJ7kFeumnCMx6/gQqNAkbUvgMubV4+MA==}
 
   locate-path@3.0.0:
     resolution: {integrity: sha512-7AO748wWnIhNqAuaty2ZWHkQHRSNfPVIsPIfwEOWO22AmaoVrWavlOcMR5nzTLNYvp36X220/maaRsrec1G65A==}
@@ -4007,6 +4022,13 @@ snapshots:
       lightningcss-linux-x64-musl: 1.33.0
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
+
+  linkify-react@4.4.0(linkifyjs@4.4.0)(react@19.3.1):
+    dependencies:
+      linkifyjs: 4.4.0
+      react: 19.3.1
+
+  linkifyjs@4.4.0: {}
 
   locate-path@3.0.0:
     dependencies:
