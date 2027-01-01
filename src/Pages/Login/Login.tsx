@@ -4,6 +4,8 @@ import type { Dispatch, SetStateAction } from 'react'
 import { useState, useEffect, useRef } from 'react'
 import GoogleButton from '../../Services/GoogleButton'
 import login from '@/Requisitions/login.js'
+import Terms from '../Terms/Terms.js';
+import loginGoogle from '@/Requisitions/loginGoogle.js'
 declare global {
     interface Window {
         onRecaptchaScriptLoad?: () => void;
@@ -29,11 +31,14 @@ declare global {
 
 interface loginInterface {
     setLogin: Dispatch<SetStateAction<boolean>>
+    setCheckUser: Dispatch<SetStateAction<boolean>>
     setErrorMessage: Dispatch<SetStateAction<string>>
 }
-export default function Login({ setLogin, setErrorMessage }: loginInterface) {
+export default function Login({ setLogin,setCheckUser, setErrorMessage }: loginInterface) {
     const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
     const [recaptchaReady, setRecaptchaReady] = useState(false);
+    const [terms, setTerms] = useState(false)
+
     const [recaptchaLoading, setRecaptchaLoading] = useState(false);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -182,8 +187,12 @@ export default function Login({ setLogin, setErrorMessage }: loginInterface) {
 
         if (success) {
             setLogin(false);
+            setCheckUser(true)
         }
     };
+    if (terms) {
+        return <Terms setTerms={setTerms} />
+    }
     return (
         <>
             <section className="Login relative  flex flex-col p-2! items-center justify-center w-full min-h-screen">
@@ -222,6 +231,26 @@ export default function Login({ setLogin, setErrorMessage }: loginInterface) {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                     />
+                    <div className="flex w-full min-w-0 items-center gap-2">
+                        <input
+                            type="checkbox"
+                            name="terms"
+                            id="terms"
+                            required
+                            style={{
+                                width: 17,
+                                height: 17,
+                                minWidth: 17,
+                                flex: "0 0 17px",
+                                padding: 0,
+                                margin: 0
+                            }}
+                        />
+
+                        <label htmlFor="terms" className="min-w-0 flex-1 text-[11px] leading-tight text-gray-400 cursor-pointer">
+                            Concordo com os <span className="text-blue-500 cursor-pointer" onClick={() => setTerms(true)}>Termos e Políticas</span> do SafePing.
+                        </label>
+                    </div>
                     <div className="recaptcha-wrapper">
                         <button
                             type="button"
@@ -270,9 +299,16 @@ export default function Login({ setLogin, setErrorMessage }: loginInterface) {
                         <span>ou</span>
                     </div>
                     <GoogleButton
-                        onSuccess={() => {
+                        onSuccess={async (credential) => {
+                            const success = await loginGoogle({
+                                credential,
+                                setErrorMessage
+                            });
 
-                            console.log('ok')
+                            if (success) {
+                                setLogin(false);
+                                setCheckUser(true)
+                            }
                         }}
                     />
                     <p className='text-white! text-[12.5px]! text-center'>Não tem conta? <span className='text-blue-500 cursor-pointer' onClick={() => setLogin(false)}>Cadastre-se</span></p>

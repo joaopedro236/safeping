@@ -14,7 +14,7 @@ from Routers.Chat.conversations import router as conversations
 from Routers.User.login import router as login
 from Database.Database.user import database as db_user
 from Database.Conn.redis import connect_redis, close_redis
-
+from Routers.User.loginGoogle import router as loginGoogle
 from Security.Middleware.AuthMiddleware import AuthMiddleware
 from Security.Middleware.AuthMiddlewareWS import auth_middlewareWS
 
@@ -110,3 +110,4 @@ app.include_router(Chat)
 app.include_router(conversations)
 app.include_router(block)
 app.include_router(login)
+app.include_router(loginGoogle)

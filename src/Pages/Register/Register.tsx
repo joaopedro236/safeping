@@ -5,6 +5,7 @@ import './Register.css'
 import createAccountRequisition from "../../Requisitions/createAccount";
 import { useState, useEffect, useRef, type Dispatch, type SetStateAction, type FormEvent } from 'react';
 import createAccountGoogleRequisition from "../../Requisitions/createAccountGoogle";
+import Terms from '../Terms/Terms.js';
 import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
 import { auth } from "../../Services/firebase";
 import Login from '../Login/Login.js'
@@ -54,7 +55,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
     const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
     const [recaptchaReady, setRecaptchaReady] = useState(false);
     const [recaptchaLoading, setRecaptchaLoading] = useState(false);
-
+    const [terms, setTerms] = useState(false)
     const recaptchaWidget = useRef<number | null>(null);
     const [login, setLogin] = useState(false)
     useEffect(() => {
@@ -210,9 +211,11 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
         }
     }, []);
     if (login) {
-        return <Login setLogin={setLogin} setErrorMessage={setErrorMessage}/>;
+        return <Login setLogin={setLogin} setErrorMessage={setErrorMessage} setCheckUser={setCheckUser}/>;
     }
-
+    if (terms) {
+        return <Terms setTerms={setTerms} />
+    }
     return (
         <>
 
@@ -270,9 +273,9 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
                             <h1>Crie sua conta</h1>
                             <p>Preencha os campos abaixo para começar.</p>
                         </header >
-                        <input type="text" name="name" id="name" placeholder='Coloque seu nome' />
-                        <input type="email" name="email" id="email" placeholder='Coloque seu email' />
-                        <input type="password" name="password" onChange={(e) => setPassword(e.target.value)} value={password} id="password" placeholder='Coloque Sua Senha' />
+                        <input type="text" name="name" id="name" placeholder='Coloque seu nome' required />
+                        <input type="email" name="email" id="email" placeholder='Coloque seu email' required />
+                        <input type="password" name="password" onChange={(e) => setPassword(e.target.value)} required value={password} id="password" placeholder='Coloque Sua Senha' />
                         {
                             password && (
                                 <div className="w-full text-left flex flex-col gap-2">
@@ -299,7 +302,26 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
                                 </div>
                             )
                         }
+                        <div className="flex w-full min-w-0 items-center gap-2">
+                            <input
+                                type="checkbox"
+                                name="terms"
+                                id="terms"
+                                required
+                                style={{
+                                    width: 17,
+                                    height: 17,
+                                    minWidth: 17,
+                                    flex: "0 0 17px",
+                                    padding: 0,
+                                    margin: 0
+                                }}
+                            />
 
+                            <label htmlFor="terms" className="min-w-0 flex-1 text-[11px] leading-tight text-gray-400 cursor-pointer">
+                                Concordo com os <span className="text-blue-500 cursor-pointer" onClick={()=> setTerms(true)}>Termos e Políticas</span> do SafePing.
+                            </label>
+                        </div>
                         <div className="recaptcha-wrapper">
                             <button
                                 type="button"

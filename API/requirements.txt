@@ -40,3 +40,4 @@ tzdata==2026.6
 urllib3==2.8.1
 uvicorn==0.49.0
 websockets==17.4
+google-auth
