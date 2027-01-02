@@ -448,7 +448,7 @@
 }
 
 .Register form input:not([type="checkbox"]) {
-    height: 48px;
+    height: 42px;
     padding: 0 15px;
     background: var(--background);
     border-color: var(--border);
@@ -473,7 +473,7 @@
 
 .Register form > button[type="submit"],
 .Register .verification-button {
-    height: 46px;
+    height: 44px;
     margin-top: 2px;
     background: var(--primary);
     border-color: var(--primary);
@@ -589,4 +589,17 @@
         padding: 28px 22px;
         border-radius: 17px;
     }
+}
+
+.Register .recaptcha-check {
+    height: 48px;
+}
+
+.dark .Register form,
+.dark .Register .verification-card {
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+}
+
+.dark .Register form input:not([type="checkbox"]) {
+    background: var(--background);
 }

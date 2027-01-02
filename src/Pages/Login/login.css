@@ -212,7 +212,7 @@
 }
 
 .Login form input:not([type="checkbox"]) {
-    height: 48px;
+    height: 42px;
     padding: 0 15px;
     background: var(--background);
     border-color: var(--border);
@@ -236,7 +236,7 @@
 }
 
 .Login form > button[type="submit"] {
-    height: 46px;
+    height: 44px;
     margin-top: 2px;
     background: var(--primary);
     border-color: var(--primary);
@@ -316,4 +316,12 @@
         padding: 27px 22px;
         border-radius: 17px;
     }
+}
+
+.dark .Login form {
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+}
+
+.dark .Login form input:not([type="checkbox"]) {
+    background: var(--background);
 }

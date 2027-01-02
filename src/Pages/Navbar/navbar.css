@@ -150,8 +150,8 @@
 }
 
 .sidebar-link.is-active {
-    background: color-mix(in srgb, #4778e8 11%, var(--bg-primary));
-    border-color: color-mix(in srgb, #4778e8 24%, transparent);
+    background: color-mix(in srgb, var(--primary) 9%, var(--bg-primary));
+    border-color: color-mix(in srgb, var(--primary) 18%, transparent);
 }
 
 .sidebar-link-icon {
@@ -161,8 +161,8 @@
     height: 39px;
     flex: 0 0 39px;
     border-radius: 11px;
-    color: #6689e8;
-    background: color-mix(in srgb, #6689e8 13%, transparent);
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
 }
 
 .sidebar-link-icon svg {
@@ -201,7 +201,7 @@
 }
 
 .sidebar-link.is-active .sidebar-link-line {
-    background: #6689e8;
+    background: var(--primary);
 }
 
 .sidebar-link-disabled {
@@ -351,8 +351,8 @@
 }
 
 .sidebar-status-dot {
-    background: #788969;
-    box-shadow: 0 0 0 3px color-mix(in srgb, #788969 14%, transparent);
+    background: #858585;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #858585 14%, transparent);
 }
 
 .sidebar-link:focus-visible,

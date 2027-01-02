@@ -2,7 +2,7 @@
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
-    color: #f1f3f5;
+    color: var(--foreground);
 }
 
 .searchProfile header {
@@ -31,24 +31,24 @@
 }
 
 .searchProfile header input::placeholder {
-    color: #777e8b;
+    color: var(--muted-foreground);
     opacity: 1;
 }
 
 .searchProfile header input:hover {
-    background: #191c22;
-    border-color: #3a404b;
+    background: var(--card);
+    border-color: var(--input);
 }
 
 .searchProfile header input:focus {
-    background: #1a1d24;
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    background: var(--card);
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 15%, transparent);
 }
 
 .searchProfile header input::selection {
-    background: #6366f1;
-    color: #fff;
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
+    color: var(--foreground);
 }
 
 .searchProfile header input::-webkit-search-cancel-button {
@@ -74,9 +74,8 @@
 }
 
 .searchProfile .mt-4>div:hover {
-    background: rgba(99, 102, 241, 0.07);
-    border-color: rgba(99, 102, 241, 0.2);
-    transform: translateX(4px);
+    background: var(--muted);
+    border-color: var(--border);
 }
 
 .searchProfile img {
@@ -85,30 +84,29 @@
     flex-shrink: 0;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid #292d35;
+    border: 1px solid var(--border);
     transition: all 0.25s ease;
 }
 
 .searchProfile .mt-4>div:hover img {
-    border-color: #6366f1;
-    transform: scale(1.05);
+    border-color: var(--input);
 }
 
 .searchProfile h1 {
     margin: 0;
-    color: #f1f3f5;
+    color: var(--foreground);
     font-size: 14px;
     font-weight: 500;
     transition: color 0.2s ease;
 }
 
 .searchProfile .mt-4>div:hover h1 {
-    color: #a5b4fc;
+    color: var(--primary);
 }
 
 .searchProfile p {
     padding: 16px;
-    color: #777e8b;
+    color: var(--muted-foreground);
     font-size: 13px;
     text-align: center;
 }
@@ -124,10 +122,28 @@
 }
 
 .searchProfile {
-    max-width: 760px;
+    width: 100%;
+    max-width: none;
     min-height: calc(100vh - 63px);
-    padding: clamp(24px, 5vw, 64px) 24px;
+    margin: 0;
+    padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 40px);
     color: var(--foreground);
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+}
+
+.searchProfile header {
+    width: 100%;
+    max-width: 1100px;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+}
+
+.searchProfile header input[type="search"],
+.searchProfile header input {
+    width: min(100%, 760px);
+    height: 42px;
+    border-radius: 12px;
 }
 
 .searchProfile header input::placeholder {
@@ -154,27 +170,48 @@
 }
 
 .searchProfile .mt-4 {
+    width: 100%;
+    max-width: 1100px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding: 8px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: 0 12px 32px rgba(31, 35, 27, 0.035);
+    gap: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .searchProfile .mt-4 > div {
-    min-height: 64px;
-    padding: 10px 14px;
+    min-height: 60px;
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
 }
 
 .searchProfile .mt-4 > div:hover {
     background: var(--muted);
+    border-color: var(--border);
+    transform: none;
+}
+
+.searchProfile .mt-4 > div:hover h1 {
+    color: var(--foreground);
+}
+
+.searchProfile .mt-4 > div:hover img {
+    border-color: var(--border);
+    transform: none;
+}
+
+.searchProfile .mt-4 > div:last-child {
+    border-bottom-color: transparent;
 }
 
 .searchProfile p {
+    padding: 14px 8px;
     color: var(--muted-foreground);
+    text-align: left;
 }
 
 @media (max-width: 640px) {
@@ -183,7 +220,7 @@
     }
 
     .searchProfile .mt-4 {
-        padding: 5px;
-        border-radius: 15px;
+        padding: 0;
+        border-radius: 0;
     }
 }

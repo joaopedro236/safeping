@@ -319,7 +319,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
                             />
 
                             <label htmlFor="terms" className="min-w-0 flex-1 text-[11px] leading-tight text-gray-400 cursor-pointer">
-                                Concordo com os <span className="text-blue-500 cursor-pointer" onClick={()=> setTerms(true)}>Termos e Políticas</span> do SafePing.
+                                Concordo com os <span className="text-[var(--primary)] cursor-pointer" onClick={()=> setTerms(true)}>Termos e Políticas</span> do SafePing.
                             </label>
                         </div>
                         <div className="recaptcha-wrapper">
@@ -385,7 +385,7 @@ export default function Register({ setErrorMessage, setCheckUser }: registerProp
                             />
 
                         </div>
-                        <p className='text-[12.5px] text-center' onClick={() => setLogin(true)}>Já tem uma conta? <span className='text-blue-500 cursor-pointer'>Login</span></p>
+                        <p className='text-[12.5px] text-center' onClick={() => setLogin(true)}>Já tem uma conta? <span className='text-[var(--primary)] cursor-pointer'>Login</span></p>
                         <p className="recaptcha-legal">
                             Protegido pelo reCAPTCHA. Aplicam-se a
                             <a

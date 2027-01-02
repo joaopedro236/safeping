@@ -179,8 +179,8 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
     }
 
     return (
-        <div className="chat-shell flex h-full min-h-screen w-full justify-center overflow-hidden">
-            <div className="chat-layout flex h-full w-full max-w-[1100px] min-h-0 flex-col">
+        <div className="chat-shell flex w-full justify-center">
+            <div className="chat-layout flex w-full max-w-[1100px] flex-col">
 
                 <header className="chat-header flex h-[72px] shrink-0 w-full items-center justify-between border-b px-8">
                     <div className="flex items-center gap-3">
@@ -258,7 +258,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
 
                 </header>
 
-                <main className="chat-history flex min-h-0 flex-1 flex-col overflow-y-auto pb-32! px-6 py-8 sm:px-10">
+                <main className="chat-history flex flex-1 flex-col px-6 py-8 sm:px-10">
 
                     <Marker variant="separator" className="mb-6">
                         <MarkerContent>
@@ -318,7 +318,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                                                                 options={{
                                                                     target: "_blank",
                                                                     rel: "noopener noreferrer",
-                                                                    className: "text-[#69745d] underline hover:text-[#4e5a43]"
+                                                                    className: "text-[var(--primary)] underline hover:text-[var(--foreground)]"
                                                                 }}
                                                             >
                                                                 {item.text}

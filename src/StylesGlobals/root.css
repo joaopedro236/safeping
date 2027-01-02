@@ -5,14 +5,14 @@
     --bg-primary: #f6f6f2;
     --navbar: rgba(255, 255, 255, 0.88);
     --text-primary: #252821;
-    --hover-bg: rgba(82, 94, 71, 0.08);
+    --hover-bg: rgba(70, 70, 64, 0.07);
 }
 
 .dark {
     color-scheme: dark;
 
-    --bg-primary: #191b18;
-    --navbar: rgba(34, 37, 32, 0.9);
-    --text-primary: #eceee8;
-    --hover-bg: rgba(222, 228, 211, 0.08);
+    --bg-primary: #191919;
+    --navbar: rgba(32, 32, 32, 0.92);
+    --text-primary: #e5e5e5;
+    --hover-bg: rgba(255, 255, 255, 0.06);
 }

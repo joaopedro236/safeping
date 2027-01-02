@@ -154,8 +154,8 @@
 .Home .search,
 .searchProfile header input[type="search"],
 .searchProfile header input {
-    height: 50px;
-    padding: 0 17px;
+    height: 42px;
+    padding: 0 15px;
     color: var(--foreground);
     background: var(--card);
     border: 1px solid var(--border);
@@ -178,22 +178,22 @@
 }
 
 .Home > div {
-    gap: 5px;
-    padding: 8px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: 0 12px 32px rgba(31, 35, 27, 0.035);
+    gap: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .Home > div > div {
-    min-height: 72px;
-    padding: 12px 15px;
-    border-radius: 12px;
+    min-height: 66px;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
 }
 
-.Home > div > div:hover,
-.searchProfile .mt-4 > div:hover {
+.Home > div > div:hover {
     background: var(--muted);
     border-color: transparent;
     transform: none;
@@ -231,14 +231,22 @@
     color: var(--foreground);
 }
 
+.Home > div > div:last-child {
+    border-bottom-color: transparent;
+}
+
+.Home > div > div:hover {
+    border-bottom-color: var(--border);
+}
+
 @media (max-width: 640px) {
     .Home {
         padding: 24px 16px;
     }
 
     .Home > div {
-        padding: 5px;
-        border-radius: 15px;
+        padding: 0;
+        border-radius: 0;
     }
 
     .Home > div > div {
