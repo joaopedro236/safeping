@@ -407,3 +407,186 @@
         transition: none;
     }
 }
+
+.Register {
+    padding: 24px;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: 'Geist Variable', sans-serif;
+}
+
+.Register form,
+.Register .verification-card {
+    max-width: 440px;
+    padding: clamp(28px, 5vw, 42px);
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 24px 70px rgba(31, 35, 27, 0.08);
+    animation: registerEnter 0.32s ease both;
+}
+
+.Register .form-header {
+    margin-bottom: 3px;
+}
+
+.Register .form-header h1,
+.Register .verification-header h1 {
+    color: var(--foreground);
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.3;
+}
+
+.Register .form-header p,
+.Register .verification-header p {
+    color: var(--muted-foreground);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.Register form input:not([type="checkbox"]) {
+    height: 48px;
+    padding: 0 15px;
+    background: var(--background);
+    border-color: var(--border);
+    border-radius: 11px;
+    color: var(--foreground);
+    font-size: 13px;
+}
+
+.Register form input:not([type="checkbox"])::placeholder {
+    color: var(--muted-foreground);
+}
+
+.Register form input:not([type="checkbox"]):hover {
+    border-color: var(--input);
+}
+
+.Register form input:not([type="checkbox"]):focus {
+    border-color: var(--ring);
+    background: var(--card);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 13%, transparent);
+}
+
+.Register form > button[type="submit"],
+.Register .verification-button {
+    height: 46px;
+    margin-top: 2px;
+    background: var(--primary);
+    border-color: var(--primary);
+    border-radius: 11px;
+    color: var(--primary-foreground);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.Register form > button[type="submit"]:hover,
+.Register .verification-button:hover {
+    background: color-mix(in srgb, var(--primary) 88%, #000);
+    border-color: color-mix(in srgb, var(--primary) 88%, #000);
+}
+
+.Register .divider {
+    color: var(--muted-foreground);
+}
+
+.Register .divider::before,
+.Register .divider::after {
+    background: var(--border);
+}
+
+.Register form p.text-center,
+.Register form label {
+    color: var(--muted-foreground);
+}
+
+.Register form span.text-blue-500,
+.Register .recaptcha-legal a {
+    color: var(--primary);
+}
+
+.Register .recaptcha-check {
+    background: var(--background);
+    border-color: var(--border);
+    border-radius: 11px;
+    color: var(--foreground);
+}
+
+.Register .recaptcha-check:hover:not(:disabled) {
+    background: var(--muted);
+    border-color: var(--input);
+}
+
+.Register .recaptcha-checkbox {
+    border-color: #a4a89c;
+    color: var(--primary);
+}
+
+.Register .recaptcha-checkbox.verified {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 13%, var(--card));
+}
+
+.Register .recaptcha-spinner {
+    border-color: var(--input);
+    border-top-color: var(--primary);
+}
+
+.Register .recaptcha-brand,
+.Register .recaptcha-legal {
+    color: var(--muted-foreground);
+}
+
+.Register .recaptcha-legal {
+    line-height: 1.6;
+}
+
+.Register .verification-card {
+    gap: 20px;
+}
+
+.Register .verification-icon {
+    width: 60px;
+    height: 60px;
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 9%, var(--card));
+    border-color: color-mix(in srgb, var(--primary) 20%, var(--border));
+}
+
+.Register .verification-header h1 {
+    font-size: 24px;
+}
+
+.Register .verification-footer {
+    color: var(--muted-foreground);
+}
+
+.Register div[class*="bg-red-"],
+.Register div[class*="bg-green-"] {
+    background-color: var(--primary) !important;
+}
+
+.Register form input:focus-visible,
+.Register form button:focus-visible,
+.Register .verification-button:focus-visible {
+    outline-color: var(--ring);
+}
+
+@media (max-width: 420px) {
+    .Register {
+        padding: 16px;
+    }
+
+    .Register form {
+        padding: 27px 22px;
+        border-radius: 17px;
+    }
+
+    .Register .verification-card {
+        padding: 28px 22px;
+        border-radius: 17px;
+    }
+}

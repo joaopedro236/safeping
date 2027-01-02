@@ -196,7 +196,7 @@ export default function Login({ setLogin,setCheckUser, setErrorMessage }: loginI
     return (
         <>
             <section className="Login relative  flex flex-col p-2! items-center justify-center w-full min-h-screen">
-                <div className="absolute inset-0 z-0">
+                <div className="background absolute inset-0 z-0">
                     <DotGrid
                         dotSize={5}
                         gap={24}

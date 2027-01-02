@@ -58,3 +58,40 @@
     transform: translateY(0);
   }
 }
+
+.alert {
+  right: 20px;
+  bottom: 20px;
+  max-width: 420px;
+  padding: 16px 18px;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid #a6665d;
+  border-radius: 14px;
+  box-shadow: 0 14px 42px rgba(31, 35, 27, 0.12);
+  animation: slideIn 0.24s ease-out forwards;
+}
+
+.alert p {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.alert svg {
+  color: #a6665d;
+}
+
+.alert h1 {
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .alert {
+    right: 12px;
+    bottom: 12px;
+  }
+}

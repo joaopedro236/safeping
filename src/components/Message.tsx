@@ -179,10 +179,10 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
     }
 
     return (
-        <div className="dark flex h-full min-h-screen w-full justify-center overflow-hidden bg-[#0b0b0b] text-white">
-            <div className="flex h-full w-full max-w-[1100px] min-h-0 flex-col">
+        <div className="chat-shell flex h-full min-h-screen w-full justify-center overflow-hidden">
+            <div className="chat-layout flex h-full w-full max-w-[1100px] min-h-0 flex-col">
 
-                <header className="flex h-[72px] shrink-0 w-full items-center justify-between border-b border-[#222] px-8">
+                <header className="chat-header flex h-[72px] shrink-0 w-full items-center justify-between border-b px-8">
                     <div className="flex items-center gap-3">
 
                         <Avatar size="lg">
@@ -212,7 +212,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                     <div className='flex items-center gap-2'>
 
 
-                        <button type="button" className={`btn-block ${loading ? 'loading' : ''}`} onClick={async () => {
+                        <button type="button" className={`chat-icon-button btn-block ${loading ? 'loading' : ''}`} onClick={async () => {
                             const isBlocked = await blockRequisition({
                                 id: Number(selectedUser.id),
                                 name: selectedUser.name,
@@ -237,7 +237,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                                 <path d="M5.64 5.64l12.72 12.72" />
                             </svg>
                         </button>
-                        <button className="w-6 h-6.5" onClick={() => setSection('home')}>
+                        <button className="chat-icon-button w-6 h-6.5" onClick={() => setSection('home')}>
                             <svg
                                 xmlns="http://w3.org"
                                 width="24"
@@ -258,7 +258,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
 
                 </header>
 
-                <main className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-32! px-6 py-8 sm:px-10">
+                <main className="chat-history flex min-h-0 flex-1 flex-col overflow-y-auto pb-32! px-6 py-8 sm:px-10">
 
                     <Marker variant="separator" className="mb-6">
                         <MarkerContent>
@@ -306,9 +306,9 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                                                 className="max-w-full"
                                             >
                                                 <BubbleContent
-                                                    className={`select-none !outline-none !ring-0 !border-0 focus:!outline-none focus:!ring-0 focus:!border-0 ${isMine
-                                                        ? "bg-[#3a3a3a]! text-white!"
-                                                        : "bg-[#222222]! text-white!"
+                                                    className={`chat-bubble select-none !outline-none !ring-0 !border-0 focus:!outline-none focus:!ring-0 focus:!border-0 ${isMine
+                                                        ? "chat-bubble-own"
+                                                        : "chat-bubble-incoming"
                                                         }`}
                                                 >
 
@@ -318,7 +318,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                                                                 options={{
                                                                     target: "_blank",
                                                                     rel: "noopener noreferrer",
-                                                                    className: "text-blue-400 underline hover:text-blue-300"
+                                                                    className: "text-[#69745d] underline hover:text-[#4e5a43]"
                                                                 }}
                                                             >
                                                                 {item.text}
@@ -370,7 +370,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                                             {startOptions === item.id && (
                                                 <div
                                                     onMouseDown={(e) => e.preventDefault()}
-                                                    className="options absolute top-[75px] right-0 z-50 flex flex-col gap-3 rounded-sm bg-[#1f1f1f] p-3! w-max whitespace-nowrap"
+                                                    className="chat-message-menu options absolute top-[75px] right-0 z-50 flex flex-col gap-3 rounded-sm p-3! w-max whitespace-nowrap"
                                                 >
                                                     <p
                                                         onClick={() => console.log("Editar")}
@@ -414,7 +414,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
 
                 <form
                     onSubmit={handleSend}
-                    className="relative flex shrink-0 flex-col gap-2 border-t border-white/5 p-2"
+                    className="chat-composer relative flex shrink-0 flex-col gap-2 border-t p-2"
                 >
                     {showGif && (
                         <div className="fixed bottom-20 right-4 z-[100]">
@@ -448,12 +448,12 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                             <img
                                 src={selectedGifUrl?.imageUrl || selectedGifUrl?.url}
                                 alt={selectedGifUrl?.description}
-                                className="max-h-[180px] max-w-[220px] rounded-xl object-contain border border-white/10"
+                                className="chat-gif-preview max-h-[180px] max-w-[220px] rounded-xl object-contain border"
                             />
                             <button
                                 type="button"
                                 onClick={() => setSelectedGifUrl(null)}
-                                className="absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-[#333] text-white hover:bg-red-500"
+                                className="chat-gif-remove absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full"
                             >
                                 ×
                             </button>
@@ -462,7 +462,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
 
                     <div className="flex items-center gap-2">
                         {showOptions && (
-                            <div className="absolute bottom-full left-2 mb-3 w-48 rounded-xl border border-white/15 bg-[#020305] shadow-2xl p-2! z-[100]">
+                            <div className="chat-options-menu absolute bottom-full left-2 mb-3 w-48 rounded-xl border shadow-2xl p-2! z-[100]">
                                 <p className="px-3! py-1! text-xs text-white/50">
                                     Escolha uma opção
                                 </p>
@@ -474,7 +474,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                                         setShowGif(prev => !prev)
                                         setShowEmoji(false)
                                     }}
-                                    className="flex w-full items-center gap-3 rounded-lg px-3! py-2.5! text-sm text-white hover:bg-white/5 transition"
+                                    className="chat-option flex w-full items-center gap-3 rounded-lg px-3! py-2.5! text-sm transition"
                                 >
                                     <span className="text-lg">🎞️</span>
                                     GIF
@@ -487,7 +487,7 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                                         setShowEmoji(prev => !prev)
                                         setShowGif(false)
                                     }}
-                                    className="flex w-full items-center gap-3 rounded-lg px-3! py-2.5! text-sm text-white hover:bg-white/5 transition"
+                                    className="chat-option flex w-full items-center gap-3 rounded-lg px-3! py-2.5! text-sm transition"
                                 >
                                     <span className="text-lg">😀</span>
                                     Emoji
@@ -497,11 +497,11 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                         <button
                             type="button"
                             onClick={() => setShowOptions(prev => !prev)}
-                            className="size-11 max-[500px]:size-10! flex items-center justify-center cursor-pointer border border-white/15 rounded-full hover:bg-white/5 transition"
+                            className="chat-attachment-button size-11 max-[500px]:size-10! flex items-center justify-center cursor-pointer border rounded-full transition"
                         >
                             <svg
                                 viewBox="0 0 24 24"
-                                className="size-5 fill-[#8696a0]"
+                                className="size-5 fill-current"
                                 aria-hidden="true"
                             >
                                 <path d="M9.153 11.603c.795 0 1.439-.879 1.439-1.962s-.644-1.962-1.439-1.962-1.439.879-1.439 1.962 1.439 1.962 1.439 1.962zm-3.204 1.362c-.026-.307-.131 5.218 6.063 5.551 6.066-.25 6.066-5.551 6.066-5.551-6.078 1.416-12.129 0-12.129 0zm11.363 1.108s-.669 1.959-5.051 1.959c-3.505 0-5.388-1.164-5.607-1.959 0 0 5.912 1.055 10.658 0zM11.804 1.011C5.609 1.011.978 6.033.978 12.228s4.826 10.761 11.021 10.761S23.02 18.423 23.02 12.228c.001-6.195-5.021-11.217-11.216-11.217zM12 21.354c-5.273 0-9.381-3.886-9.381-9.159s3.942-9.548 9.215-9.548 9.548 4.275 9.548 9.548c-.001 5.272-4.109 9.159-9.382 9.159zm3.108-9.751c.795 0 1.439-.879 1.439-1.962s-.644-1.962-1.439-1.962-1.439.879-1.439 1.962 1.439 1.962 1.439 1.962z" />
@@ -523,14 +523,14 @@ export default function Message({ userInfo, selectedUser, setSection, setErrorMe
                                 }
                             }}
                             placeholder="Digite sua mensagem..."
-                            className="h-11 min-w-0 flex-1 bg-transparent px-3 text-[16px] text-white outline-none placeholder:text-[#858585]"
+                            className="chat-message-input h-11 min-w-0 flex-1 bg-transparent px-3 text-[16px] outline-none"
                         />
 
                         <Button
                             type="submit"
                             disabled={!message.trim() && !selectedGifUrl}
                             size="icon-lg"
-                            className="size-13 max-[500px]:size-10! cursor-pointer mr-2! rounded-full bg-white text-black hover:bg-[#ddd]"
+                            className="chat-send-button size-13 max-[500px]:size-10! cursor-pointer mr-2! rounded-full"
                         >
                             <Send size={19} />
                         </Button>

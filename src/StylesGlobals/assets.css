@@ -3,9 +3,8 @@ body {
     width: 100%;
     min-height: 100vh;
     color: var(--text-primary);
-    
     background: var(--bg-primary);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .grecaptcha-badge {
@@ -13,7 +12,8 @@ body {
 }
 
 main {
-    padding-top: 60px;
+    min-height: 100vh;
+    padding-top: 63px;
 }
 
 .btn-block {
@@ -46,9 +46,9 @@ a {
 .active {
     cursor: pointer;
     width: 100%;
-    padding: 10px;
-    transition: background-color 0.2s ease-in;
-    border-radius: 10px;
+    padding: 11px 12px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border-radius: 12px;
 }
 
 .active:active {
@@ -59,4 +59,11 @@ a {
     .active:hover {
         background-color: var(--hover-bg);
     }
+}
+
+button,
+a,
+input,
+textarea {
+    transition-timing-function: ease;
 }

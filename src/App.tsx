@@ -69,6 +69,7 @@ function App() {
 
     OneSignal.login(`safeping_user_${userInfo.id}`)
   }, [userInfo?.id])
+  
   return (
     <>
 

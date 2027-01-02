@@ -2,17 +2,17 @@
 :root {
     color-scheme: light;
 
-    --bg-primary: #eef0f3;
-    --navbar: #e5e8ed;
-    --text-primary: #252a32;
-    --hover-bg: rgba(0, 0, 0, 0.07);
+    --bg-primary: #f6f6f2;
+    --navbar: rgba(255, 255, 255, 0.88);
+    --text-primary: #252821;
+    --hover-bg: rgba(82, 94, 71, 0.08);
 }
 
 .dark {
     color-scheme: dark;
 
-    --bg-primary: #161b22;
-    --navbar: #0d1117;
-    --text-primary: #ffffff;
-    --hover-bg: rgba(255, 255, 255, 0.15);
+    --bg-primary: #191b18;
+    --navbar: rgba(34, 37, 32, 0.9);
+    --text-primary: #eceee8;
+    --hover-bg: rgba(222, 228, 211, 0.08);
 }

@@ -122,3 +122,68 @@
         padding: 10px;
     }
 }
+
+.searchProfile {
+    max-width: 760px;
+    min-height: calc(100vh - 63px);
+    padding: clamp(24px, 5vw, 64px) 24px;
+    color: var(--foreground);
+}
+
+.searchProfile header input::placeholder {
+    color: var(--muted-foreground);
+}
+
+.searchProfile header input:hover,
+.searchProfile header input:focus {
+    background: var(--card);
+}
+
+.searchProfile header input:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 15%, transparent);
+}
+
+.searchProfile header input::selection {
+    color: var(--foreground);
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.searchProfile header input::-webkit-search-cancel-button {
+    filter: none;
+}
+
+.searchProfile .mt-4 {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(31, 35, 27, 0.035);
+}
+
+.searchProfile .mt-4 > div {
+    min-height: 64px;
+    padding: 10px 14px;
+}
+
+.searchProfile .mt-4 > div:hover {
+    background: var(--muted);
+}
+
+.searchProfile p {
+    color: var(--muted-foreground);
+}
+
+@media (max-width: 640px) {
+    .searchProfile {
+        padding: 24px 16px;
+    }
+
+    .searchProfile .mt-4 {
+        padding: 5px;
+        border-radius: 15px;
+    }
+}
