@@ -237,8 +237,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #38b77a;
-    box-shadow: 0 0 0 3px color-mix(in srgb, #38b77a 15%, transparent);
+    background: #858585;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #858585 14%, transparent);
 }
 
 @media (max-width: 480px) {

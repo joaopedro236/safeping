@@ -132,12 +132,12 @@
     place-items: center;
     border: 2px solid #788397;
     border-radius: 4px;
-    color: #4ade80;
+    color: var(--primary);
     font-size: 15px;
 }
 
 .recaptcha-checkbox.verified {
-    border-color: #4ade80;
+    border-color: var(--primary);
     background: #263f35;
 }
 
@@ -168,7 +168,7 @@
     width: 14px;
     height: 14px;
     border: 2px solid #64748b;
-    border-top-color: #4ade80;
+    border-top-color: var(--primary);
     border-radius: 50%;
     animation: recaptcha-spin .7s linear infinite;
 }
@@ -503,7 +503,6 @@
     color: var(--muted-foreground);
 }
 
-.Register form span.text-blue-500,
 .Register .recaptcha-legal a {
     color: var(--primary);
 }

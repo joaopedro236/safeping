@@ -269,7 +269,6 @@
     color: var(--muted-foreground);
 }
 
-.Login form span.text-blue-500,
 .Login .recaptcha-legal a {
     color: var(--primary);
 }
